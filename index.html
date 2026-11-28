@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ЧУЖАЯ КРОВЬ</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: #07070b; color: #f2f2f7;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* Фоны под атмосферу сцены */
+    #bg {
+      position: fixed; inset: 0; z-index: 0;
+      transition: background 0.7s ease;
+      background: radial-gradient(circle at 50% 20%, #1a1a2e 0%, #07070b 75%);
+    }
+    body.theme-rain #bg { background: radial-gradient(circle at 50% 15%, #162238 0%, #06080f 80%); }
+    body.theme-party #bg { background: radial-gradient(circle at 70% 20%, #3a1038 0%, #120618 55%, #07070b 90%); }
+    body.theme-rage #bg { background: radial-gradient(circle at 50% 25%, #3d0909 0%, #0b0507 80%); }
+    body.theme-vampire #bg { background: radial-gradient(circle at 50% 30%, #4d000f 0%, #120004 55%, #040002 90%); }
+    body.theme-dawn #bg { background: radial-gradient(circle at 50% 10%, #5c2614 0%, #240c0a 55%, #080608 90%); }
+    body.theme-passion #bg { background: radial-gradient(circle at 50% 40%, #4a0d26 0%, #170610 60%, #07050a 95%); }
+    body.theme-subway #bg { background: radial-gradient(circle at 50% 80%, #1c0509 0%, #040507 75%); }
+
+    /* Вампирская виньетка */
+    #vampire-glow {
+      position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
+      box-shadow: inset 0 0 110px rgba(255, 0, 40, 0.7);
+      transition: opacity 0.5s ease;
+    }
+    body.theme-vampire #vampire-glow, body.fx-vampire #vampire-glow {
+      opacity: 1; animation: vampPulse 2s infinite alternate;
+    }
+    @keyframes vampPulse {
+      from { box-shadow: inset 0 0 70px rgba(220, 0, 35, 0.45); }
+      to   { box-shadow: inset 0 0 140px rgba(255, 0, 45, 0.85); }
+    }
+
+    /* Вспышка */
+    #flash-overlay {
+      position: fixed; inset: 0; z-index: 50; pointer-events: none;
+      background: #fff; opacity: 0;
+    }
+    #flash-overlay.run { animation: flashAnim 0.55s ease-out; }
+    @keyframes flashAnim {
+      0% { opacity: 0.95; }
+      100% { opacity: 0; }
+    }
+
+    /* Тряска */
+    #app.shake { animation: shakeAnim 0.4s cubic-bezier(.36,.07,.19,.97) both; }
+    @keyframes shakeAnim {
+      10%, 90% { transform: translate3d(-4px, 2px, 0); }
+      20%, 80% { transform: translate3d(6px, -3px, 0); }
+      30%, 50%, 70% { transform: translate3d(-8px, 3px, 0); }
+      40%, 60% { transform: translate3d(8px, -2px, 0); }
+    }
+
+    #app {
+      position: relative; z-index: 10;
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      max-width: 620px; margin: 0 auto;
+    }
+
+    /* Верхняя панель как в сторис */
+    header {
+      padding: 12px 14px 8px;
+      display: flex; flex-direction: column; gap: 10px;
+      z-index: 20;
+    }
+    .progress-track {
+      width: 100%; height: 3px; background: rgba(255,255,255,0.16);
+      border-radius: 99px; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; width: 0%; background: linear-gradient(90deg, #ff1e56, #ff6b6b);
+      transition: width 0.25s ease;
+    }
+    .top-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .meta {
+      display: flex; flex-direction: column; gap: 2px; min-width: 0;
+    }
+    .part-badge {
+      font-size: 11px; font-weight: 800; letter-spacing: 1.4px;
+      text-transform: uppercase; color: #ff476f;
+    }
+    .loc-badge {
+      font-size: 13px; color: rgba(255,255,255,0.68);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .menu-btn {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15);
+      color: #fff; padding: 7px 12px; border-radius: 10px;
+      font-size: 13px; font-weight: 600; cursor: pointer; flex-shrink: 0;
+    }
+    .menu-btn:active { transform: scale(0.95); background: rgba(255,255,255,0.2); }
+
+    /* Основная кликабельная сцена */
+    #stage {
+      flex: 1; display: flex; flex-direction: column; justify-content: center;
+      padding: 18px 20px 36px; cursor: pointer; position: relative;
+    }
+
+    .card {
+      animation: fadeUp 0.26s ease-out;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Заглавный и главочные экраны */
+    .center-card { text-align: center; align-items: center; gap: 16px; }
+    .blood-title {
+      font-size: 38px; font-weight: 900; letter-spacing: 3px;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #ffffff 10%, #ff2a55 95%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 35px rgba(255, 25, 65, 0.35);
+    }
+    .chapter-num {
+      font-size: 13px; font-weight: 800; letter-spacing: 3px;
+      color: #ff2e55; text-transform: uppercase;
+    }
+    .chapter-name {
+      font-size: 28px; font-weight: 900; letter-spacing: 1px; line-height: 1.2;
+    }
+    .subtitle {
+      font-size: 15px; color: rgba(255,255,255,0.7); max-width: 340px; line-height: 1.5;
+    }
+    .tap-pill {
+      margin-top: 14px; padding: 10px 20px; border-radius: 99px;
+      background: rgba(255, 30, 86, 0.2); border: 1px solid rgba(255, 30, 86, 0.55);
+      color: #ff8aa5; font-size: 13px; font-weight: 700; letter-spacing: 0.5px;
+      animation: pulseBtn 1.8s infinite;
+    }
+    @keyframes pulseBtn {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.04); opacity: 1; }
+    }
+
+    /* Текст сцены и реплики */
+    .narration {
+      font-size: 16.5px; line-height: 1.58; color: rgba(240, 240, 248, 0.86);
+      font-style: italic;
+      background: rgba(255,255,255,0.04);
+      border-left: 3px solid rgba(255,255,255,0.25);
+      padding: 14px 16px; border-radius: 0 14px 14px 0;
+    }
+    .dialogue-box {
+      background: rgba(18, 18, 28, 0.84);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 18px; padding: 18px 18px 20px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.45);
+    }
+    .speaker {
+      font-size: 13px; font-weight: 900; letter-spacing: 1.2px;
+      text-transform: uppercase; margin-bottom: 8px; display: inline-block;
+    }
+    .speech {
+      font-size: 19px; line-height: 1.48; font-weight: 500; color: #ffffff;
+    }
+    .sfx-tag {
+      display: inline-block; align-self: flex-start;
+      font-size: 12px; font-weight: 800; letter-spacing: 1px;
+      text-transform: uppercase; padding: 5px 10px; border-radius: 8px;
+      background: rgba(255, 30, 60, 0.22); color: #ff6b81;
+      border: 1px solid rgba(255, 30, 60, 0.45);
+    }
+
+    /* Цвета персонажей */
+    .c-alina { color: #ff4d88; }
+    .c-edik  { color: #4da6ff; }
+    .c-sonya { color: #c792ff; }
+    .c-mark  { color: #ff3b3b; }
+    .c-kolya { color: #ff1744; }
+    .c-red   { color: #ff003c; text-shadow: 0 0 12px rgba(255,0,60,0.6); }
+    .c-other { color: #ffd166; }
+
+    /* Подвал-подсказка */
+    footer {
+      padding: 0 18px 16px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; color: rgba(255,255,255,0.35);
+      pointer-events: none;
+    }
+
+    /* Модалка выбора глав */
+    #modal {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(4, 4, 8, 0.88); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    #modal.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 380px; background: #12121b;
+      border: 1px solid rgba(255,255,255,0.14); border-radius: 20px;
+      padding: 20px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .modal-title {
+      font-size: 18px; font-weight: 800; margin-bottom: 6px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .close-x {
+      background: none; border: none; color: #aaa; font-size: 22px; cursor: pointer;
+    }
+    .chap-btn {
+      width: 100%; text-align: left; padding: 13px 15px; border-radius: 12px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08);
+      color: #fff; font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+    .chap-btn span { display: block; font-size: 12px; font-weight: 400; color: #ff5c7c; margin-bottom: 2px; }
+    .chap-btn:active { background: rgba(255, 30, 86, 0.25); }
+    .end-btns { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; justify-content: center; }
+    .action-btn {
+      padding: 12px 20px; border-radius: 12px; border: none; cursor: pointer;
+      font-size: 14px; font-weight: 700; color: #fff; background: #ff1e56;
+    }
+    .action-btn.sec { background: rgba(255,255,255,0.14); }
+  </style>
+</head>
+<body class="theme-rain">
+  <div id="bg"></div>
+  <div id="vampire-glow"></div>
+  <div id="flash-overlay"></div>
+
+  <div id="app">
+    <header>
+      <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+      <div class="top-bar">
+        <div class="meta">
+          <div class="part-badge" id="part-badge">ЧУЖАЯ КРОВЬ</div>
+          <div class="loc-badge" id="loc-badge">Интерактивный сериал</div>
+        </div>
+        <button class="menu-btn" id="open-menu">☰ Главы</button>
+      </div>
+    </header>
+
+    <main id="stage">
+      <div id="content"></div>
+    </main>
+
+    <footer>
+      <span>← Назад (левый край)</span>
+      <span id="counter">1 / 1</span>
+      <span>Дальше (тап) →</span>
+    </footer>
+  </div>
+
+  <!-- Меню глав -->
+  <div id="modal">
+    <div class="modal-box" id="modal-box">
+      <div class="modal-title">
+        <span>Выбор части</span>
+        <button class="close-x" id="close-menu">✕</button>
+      </div>
+      <div id="chapter-list"></div>
+    </div>
+  </div>
+
+  <script>
+    // Инициализация Telegram WebApp
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      try { tg.setHeaderColor('#07070b'); tg.setBackgroundColor('#07070b'); } catch(e) {}
+    }
+
+    function haptic(type = 'light') {
+      if (tg && tg.HapticFeedback) {
+        try { tg.HapticFeedback.impactOccurred(type); } catch(e) {}
+      }
+    }
+
+    // ПОЛНЫЙ СЦЕНАРИЙ С ДИАЛОГАМИ (ЧАСТИ 1–4)
+    const STORY = [
+      {
+        type: "title",
+        title: "ЧУЖАЯ КРОВЬ",
+        sub: "Мистическая трэш-драма с вампирами, истериками, изменами и сломанной мебелью. Части 1–4.",
+        hint: "Тапай по экрану, чтобы листать →",
+        theme: "vampire"
+      },
+
+      // ================= ЧАСТЬ 1 =================
+      { type: "chapter", part: "ЧАСТЬ 1", title: "НАДЛОМ", sub: "Зависть, дождь, балкон и пятисотлетняя тайна.", theme: "rain" },
+
+      { part: "Часть 1", loc: "Кафе — вечер", theme: "rain",
+        narration: "За запотевшим стеклом кафе тепло и шумно. Соня и Марк смеются так счастливо, что от этого аж зубы сводит. Чуть в стороне, как двое третьих лишних, сидят Алина и Коля." },
+
+      { part: "Часть 1", loc: "Крыльцо кафе — дождь", theme: "rain",
+        narration: "Алина не выдерживает, выскакивает на крыльцо под мелкий ледяной дождь — и нос к носу сталкивается с Эдиком. На секунду между ними натягивается густая, искрящая тишина." },
+
+      { part: "Часть 1", loc: "Крыльцо кафе — дождь", theme: "rain",
+        speaker: "Эдик", color: "c-edik",
+        text: "Алин… слушай, я давно хотел тебе сказать… Короче, ты мне…" },
+
+      { part: "Часть 1", loc: "Крыльцо кафе — дождь", theme: "rain",
+        speaker: "Алина", color: "c-alina",
+        text: "Что «я тебе»? Рожай быстрее, я тут вообще-то мёрзну." },
+
+      { part: "Часть 1", loc: "Крыльцо кафе — дождь", theme: "rain",
+        narration: "Эдик сбивается, отводит глаза и нервно усмехается, резко сворачивая в защитную шутку.",
+        speaker: "Эдик", color: "c-edik",
+        text: "Что ты мне косарь с прошлой пятницы торчишь! Ладно, забей, пошли внутрь, промокнешь." },
+
+      { part: "Часть 1", loc: "Крыльцо кафе — дождь", theme: "rain",
+        narration: "Эдик уходит в кафе. Алина остаётся одна под дождём. Через стекло видно, как Марк нежно целует Соню. В глазах Алины вспыхивает чёрная, жгучая зависть." },
+
+      { part: "Часть 1", loc: "Вечеринка — неделю спустя, ночь", theme: "party",
+        narration: "Басы долбят в стены. На кухне Соня нервно сжимает стакан — они с Марком только что поругались из-за какой-то ерунды. Рядом, как ласковый чёрт, тут же возникает Алина." },
+
+      { part: "Часть 1", loc: "Вечеринка — ночь", theme: "party",
+        speaker: "Алина", color: "c-alina",
+        text: "Сонь, ну ты серьёзно? Марк вообще берега попутал, решил, что ты никуда от него не денешься. А вот Коля на тебя весь вечер смотрит так, будто готов сожрать." },
+
+      { part: "Часть 1", loc: "Вечеринка — ночь", theme: "party",
+        speaker: "Соня", color: "c-sonya",
+        text: "Алин, прекрати, я люблю Марка…" },
+
+      { part: "Часть 1", loc: "Вечеринка — ночь", theme: "party",
+        speaker: "Алина", color: "c-alina",
+        text: "Вот и встряхни его! Выйди с Колей на балкон, пусть Марк хоть раз поревнует по-настоящему. Хуже точно не будет." },
+
+      { part: "Часть 1", loc: "Балкон — ночь", theme: "party", fx: "flash", sfx: "📸 ЩЁЛК! ВСПЫШКА КАМЕРЫ",
+        narration: "Алкоголь и обида берут верх. На холодном балконе Соня поддаётся и целуется с Колей. В щель приоткрытой двери их застают знакомые — телефон успевает поймать идеальный кадр. Алина смотрит на это с мстительной, горькой усмешкой." },
+
+      { part: "Часть 1", loc: "Вечеринка — глубокая ночь", theme: "party",
+        narration: "Но на балконе всё не закончилось. В тумане обиды и спиртного Соня так и не поехала домой — в ту ночь она осталась с Колей в пустой комнате на втором этаже до самого рассвета…" },
+
+      { part: "Часть 1", loc: "Двор Марка — следующий день", theme: "rain",
+        narration: "Утром фото доходит до Марка. Алина в панике прибегает к нему во двор, тараторя, что это глупость, ракурс неудачный и вообще ничего не было." },
+
+      { part: "Часть 1", loc: "Двор Марка — следующий день", theme: "rain",
+        speaker: "Марк", color: "c-mark",
+        text: "Алин, выдохни. Всё нормально, я не в обиде. Бывает." },
+
+      { part: "Часть 1", loc: "За углом дома — секунду спустя", theme: "rage", fx: "shake", sfx: "💥 УДАР О БЕТОН",
+        narration: "Алина с облегчением уходит. Марк заворачивает за угол, со всей дури бьёт ладонью о шершавый бетон, сдирая кожу в кровь, и шипит сквозь зубы:",
+        speaker: "Марк", color: "c-mark",
+        text: "Я вам обоим этого не прощу. Никогда." },
+
+      { part: "Часть 1", loc: "Квартира компании — вечер", theme: "party",
+        narration: "Чтобы переключить внимание, Алина снова устраивает шоу: подталкивает Колю «подкатить» к тихой девушке в тёмном капюшоне — Соне Красной, сидящей в углу. Компания подхватывает смешки." },
+
+      { part: "Часть 1", loc: "Квартира компании — вечер", theme: "party",
+        speaker: "Коля", color: "c-kolya",
+        text: "Фу, вы серьёзно? Да на неё без слёз не взглянешь." },
+
+      { part: "Часть 1", loc: "Квартира компании — вечер", theme: "party",
+        narration: "Все ржут. Алина оборачивается и ловит тяжёлый, брезгливый взгляд Эдика — улыбка моментально слетает с её лица. А Коля, когда никто не смотрит, бросает на Соню Красную взгляд, полный тёмной, болезненной нежности." },
+
+      { part: "Часть 1", loc: "Заброшенная крыша — полночь", theme: "vampire", fx: "vampire", sfx: "🩸 МАСКИ СБРОШЕНЫ",
+        narration: "На самом краю крыши под ночным ветром Коля и Соня Красная больше не притворяются. В темноте их глаза вспыхивают слепящим алым, блестят острые клыки. Они — 500-летние вампиры, брат и сестра, веками связанные запретной любовью и вынужденные скрываться под чужими ролями." },
+
+      { part: "Часть 1", loc: "Заброшенная крыша — полночь", theme: "vampire",
+        speaker: "Соня Красная", color: "c-red",
+        text: "Ты совсем с ума сошёл?! Пять веков мы прячемся, как тени, а ты полез к смертной девчонке на глазах у всех?!" },
+
+      { part: "Часть 1", loc: "Заброшенная крыша — полночь", theme: "vampire",
+        narration: "Коля ловит её запястье и прижимает ладонь к своей ледяной, небьющейся груди.",
+        speaker: "Коля", color: "c-kolya",
+        text: "Клянусь вечностью — за пятьсот лет я любил только тебя. Я просто не выдержал… сидеть рядом и делать вид, что ты мне противна." },
+
+      { part: "Часть 1", loc: "Заброшенная крыша — полночь", theme: "vampire",
+        speaker: "Соня Красная", color: "c-red",
+        text: "Эта слабость обойдётся нам слишком дорого, братец." },
+
+      { part: "Часть 1", loc: "Финал 1-й части — пару недель спустя, ночь", theme: "rain",
+        narration: "Ванная комната. Соня сидит на холодном кафеле перед тестом на беременность. Две яркие полоски. Внутри всё обрывается: после той ночи с Колей она через пару дней помирилась с Марком. Чей это ребёнок?!" },
+
+      { part: "Часть 1", loc: "Финал 1-й части — лестница у квартиры Эдика", theme: "rain",
+        narration: "Алина стоит у двери Эдика, решаясь позвонить. Слышит шаги за дверью, в панике срывается вниз по ступенькам и роняет свой брелок. Эдик открывает дверь и молча поднимает его на пустой лестнице." },
+
+      { part: "Часть 1", loc: "Финал 1-й части — комната Марка", theme: "rage",
+        narration: "В полной темноте экран телефона подсвечивает ледяную улыбку Марка. Он приближает фото с балкона.",
+        speaker: "Марк", color: "c-mark",
+        text: "Посмотрим, кто здесь действительно умеет ждать." },
+
+      // ================= ЧАСТЬ 2 =================
+      { type: "chapter", part: "ЧАСТЬ 2", title: "НИКОГО НЕ ЖАЛКО", sub: "Истерика на пороге, клыки под дождём и разбитые в кровь костяшки.", theme: "rage" },
+
+      { part: "Часть 2", loc: "Подъезд Алины — раннее утро", theme: "rage", fx: "shake", sfx: "💥 ДВЕРЬ С ПЕТЕЛЬ",
+        narration: "Соня врывается на порог и со всей силы швыряет пластиковый тест Алине прямо в грудь.",
+        speaker: "Соня", color: "c-sonya",
+        text: "Довольна?! Я беременна и понятия не имею от кого — от Марка или от Коли! Ты сломала мне жизнь просто потому, что сама сгнила от зависти!" },
+
+      { part: "Часть 2", loc: "Подъезд Алины — раннее утро", theme: "rain",
+        narration: "Соня убегает в слезах. Алина остаётся стоять в пустом подъезде, глядя на две полоски в дрожащих руках. Внутри неё что-то с глухим хрустом ломается." },
+
+      { part: "Часть 2", loc: "За гаражами — день", theme: "rain",
+        narration: "Эдик находит разбитую Алину за старыми гаражами и спрашивает, какого чёрта она вчера убежала от его двери. Алина мгновенно включает язвительную стерву.",
+        speaker: "Алина", color: "c-alina",
+        text: "Не играй в спасателя, Эдик. Найди себе нормальную девочку и отвали от меня, пока я и тебя не угробила." },
+
+      { part: "Часть 2", loc: "За гаражами — день", theme: "rage",
+        speaker: "Эдик", color: "c-edik",
+        text: "Хватит нести чушь! Тебе плевать на всех, кого ты сводишь и ссоришь — ты просто до усрачки боишься подпустить хоть кого-то к себе!" },
+
+      { part: "Часть 2", loc: "За гаражами — день", theme: "rain", fx: "shake", sfx: "📱 ВХОДЯЩИЙ: МАРК",
+        narration: "Он перехватывает её за руку — до слёз и признания остаётся секунда. Но экран телефона Алины вспыхивает именем «Марк». Алина бледнеет, вырывается и убегает — ещё не зная, что этим звонком Марк выжмет из неё всю правду под шантажом." },
+
+      { part: "Часть 2", loc: "Сквер — после обеда", theme: "rain",
+        speaker: "Соня", color: "c-sonya",
+        text: "Марк, ну накричи на меня! Пошли меня к чёрту, разбей что-нибудь, только не смотри на меня так, умоляю!" },
+
+      { part: "Часть 2", loc: "Сквер — после обеда", theme: "rain",
+        speaker: "Марк", color: "c-mark",
+        text: "Успокойся, Сонь. Истерики тебе не идут." },
+
+      { part: "Часть 2", loc: "Сквер — после обеда", theme: "rain",
+        narration: "Он разворачивается и ровным, пугающе спокойным шагом уходит по аллее, оставляя её в ледяном оцепенении." },
+
+      { part: "Часть 2", loc: "Заброшенный двор — сумерки, ливень", theme: "vampire",
+        narration: "Под проливным дождём Соня догоняет Колю и хватает его за мокрый рукав.",
+        speaker: "Соня", color: "c-sonya",
+        text: "Коля, стой! Я беременна! По срокам… это может быть твой ребёнок!" },
+
+      { part: "Часть 2", loc: "Заброшенный двор — сумерки", theme: "vampire", fx: "vampire", sfx: "🩸 ХИЩНОЕ ШИПЕНИЕ",
+        narration: "Коля цепенеет от чистого животного ужаса. В ту же секунду из чёрной тени вышагивает Соня Красная. Её глаза полыхают багровым огнём, изо рта сверкают клыки. Звериное шипение разрывает тишину — перепуганная насмерть Соня с визгом убегает в темноту." },
+
+      { part: "Часть 2", loc: "Заброшенный двор — сумерки", theme: "vampire", fx: "shake", sfx: "💥 ТРЕСК БЕТОНА",
+        narration: "Соня Красная хватает брата за горло и впечатывает его в бетонную стену так, что по ней ползут трещины. Впервые сквозь ярость по её щекам текут слёзы.",
+        speaker: "Соня Красная", color: "c-red",
+        text: "Пять веков я терпела унижения ради нашей тайны! А ты предал меня ради ОДНОЙ НОЧИ со смертной?!" },
+
+      { part: "Часть 2", loc: "Заброшенный двор — сумерки", theme: "vampire",
+        speaker: "Коля", color: "c-kolya",
+        text: "Я сломался! Я пятьсот лет не могу даже прикоснуться к тебе на людях! Я сходил с ума!" },
+
+      { part: "Часть 2", loc: "Заброшенный двор — сумерки", theme: "vampire",
+        speaker: "Соня Красная", color: "c-red",
+        text: "Ты подписал нам обоим приговор." },
+
+      { part: "Часть 2", loc: "Заброшенный двор — сумерки", theme: "vampire",
+        narration: "Она растворяется во тьме, оставляя брата одного под дождём." },
+
+      { part: "Часть 2", loc: "Подъезд Алины — поздний вечер", theme: "rain",
+        narration: "Эдик часами ждёт промокшую Алину у её двери, сжимая в руке тот самый брелок. Увидев её, он больше не прячется за шутками — бережно берёт её лицо в ладони.",
+        speaker: "Эдик", color: "c-edik",
+        text: "Хватит бегать, Алин. Я давно тебя люблю. Слышишь? По-настоящему." },
+
+      { part: "Часть 2", loc: "Подъезд Алины — поздний вечер", theme: "rain",
+        narration: "Вся её броня рассыпается в пыль. Алина вжимается ему в грудь и навзрыд рыдает, признаваясь, что сходит по нему с ума…" },
+
+      { part: "Часть 2", loc: "Подъезд Алины — 3 секунды спустя", theme: "rage", fx: "shake", sfx: "💥 СРЫВ",
+        narration: "…но через три секунды её накрывает чёрная волна вины за Соню. В панике Алина со всей силы отталкивает Эдика и орёт на весь подъезд:",
+        speaker: "Алина", color: "c-alina",
+        text: "Отвали от меня! Я чудовище, я специально сломала жизнь лучшей подруге! А с тобой я просто играла от скуки! Слышишь?! Я тебя ненавижу!" },
+
+      { part: "Часть 2", loc: "Подъезд Алины — поздний вечер", theme: "rage", fx: "shake",
+        narration: "Терпение Эдика рвётся с мясом. Он срывается на страшный, полный боли крик:",
+        speaker: "Эдик", color: "c-edik",
+        text: "Какое к чёрту чудовище?! Ты просто жалкая трусиха, которая сама добивает единственного человека, который тебя любил!" },
+
+      { part: "Часть 2", loc: "Подъезд Алины — поздний вечер", theme: "rage", sfx: "🔑 ЗВОН БРЕЛОКА О ПОЛ",
+        narration: "Он швыряет брелок к её ногам и уходит навсегда. Алина падает на колени и воет в пустом подъезде." },
+
+      { part: "Часть 2", loc: "Финал 2-й части — ночь", theme: "rain",
+        narration: "Эдик орёт в ночной ливень с разбитыми в кровь костяшками. Алина сидит на тёмном полу с мёртвыми глазами. Марк стоит у окна и холодно смотрит в дождь." },
+
+      // ================= ЧАСТЬ 3 =================
+      { type: "chapter", part: "ЧАСТЬ 3", title: "ТОЧКА НЕВОЗВРАТА", sub: "Гроза в парке, жестокая месть Марка и советский металлолом.", theme: "dawn" },
+
+      { part: "Часть 3", loc: "Пустой сквер — пасмурный день", theme: "rain",
+        narration: "Алина и Эдик сталкиваются на аллее. Эдик проходит мимо с каменным лицом, будто она — призрак или фонарный столб. Алина взрывается на весь парк:",
+        speaker: "Алина", color: "c-alina",
+        text: "Эдик, стой! У меня крыша едет! Марк звонил мне ещё за гаражами, дышал в трубку как поехавший маньяк, всё катится в ад — а ты даже не пытаешься меня остановить?!" },
+
+      { part: "Часть 3", loc: "Пустой сквер — пасмурный день", theme: "rage",
+        speaker: "Эдик", color: "c-edik",
+        text: "Я тебе не психотерапевт и не половая тряпка, Алина! Превратила свою жизнь в цирк — вот сама в нём и выступай. Прощай." },
+
+      { part: "Часть 3", loc: "Пустой сквер — пасмурный день", theme: "rain", fx: "flash", sfx: "⚡ ГРОМ",
+        narration: "Нелепо вовремя гремит гром. Эдик уходит в туман. Алина в ярости пинает лавку, отбивает ногу и с воем оседает на мокрый асфальт." },
+
+      { part: "Часть 3", loc: "Квартира Марка — поздний вечер", theme: "rage",
+        narration: "Соня вламывается к Марку — бледная, с дёргающимся глазом, потому что ей в каждой тени чудятся алые вампирские глаза. Она цепляется за Марка как за последнюю опору нормального мира.",
+        speaker: "Соня", color: "c-sonya",
+        text: "Марк, пожалуйста, хватит меня пытать молчанием… я люблю только тебя!" },
+
+      { part: "Часть 3", loc: "Квартира Марка — поздний вечер", theme: "rage", fx: "shake", sfx: "💥 ВАЗА ВДРЕБЕЗГИ",
+        narration: "У Марка срывает резьбу. Он впечатывает её в стену и отвечает жёстко, зло, как зверь. Одежда летит на пол, со стола со звоном сносится ваза — они падают на кровать. В его движениях только ярость и желание выжечь чужие следы, а Соня рыдает, веря, что он простил её." },
+
+      { part: "Часть 3", loc: "Квартира Марка — полчаса спустя", theme: "rage",
+        narration: "В темноте Соня робко пытается признаться в главном. Марк резко скидывает её руку, молча натягивает штаны и рявкает так, что дребезжат стёкла:",
+        speaker: "Марк", color: "c-mark",
+        text: "Собирай шмотки и проваливай! Думала, я тебя простил?! Я просто хотел проверить, как быстро ты снова раздвинешь ноги, чтобы замять свою грязь. Нас больше нет!" },
+
+      { part: "Часть 3", loc: "Квартира Марка — ночь", theme: "rage", fx: "shake",
+        narration: "Он вышвыривает её вещи в коридор и захлопывает дверь спальни под её истошный вой." },
+
+      { part: "Часть 3", loc: "Старый заброшенный завод — перед рассветом", theme: "dawn", fx: "vampire",
+        narration: "Изголодавшаяся Соня Красная с бешеными глазами швыряет в горящую бочку 500 лет их с Колей прошлого: старинные портреты, фальшивые паспорта, кинжалы и склянки. Она сжигает все улики, чтобы их клан не вышел на брата." },
+
+      { part: "Часть 3", loc: "Старый заброшенный завод — 2 минуты до рассвета", theme: "dawn", fx: "shake", sfx: "🏗️ ОБВАЛ БАЛКИ!",
+        narration: "Она делает шаг к подвалу — и сверху с чудовищным скрежетом обрывается ржавая многотонная балка, намертво прибивая ей ноги к бетону! Сил нет. Позвать Колю она отказывается из принципа." },
+
+      { part: "Часть 3", loc: "Старый заброшенный завод — рассвет", theme: "dawn",
+        narration: "Первый солнечный луч медленно ползёт по бетону прямо к её лицу. Сквозь кровавую слезу Соня Красная вдруг истерически усмехается:",
+        speaker: "Соня Красная", color: "c-red",
+        text: "Пятьсот лет войн, инквизиции и бегства… и меня прибило советским металлоломом. Наконец-то тишина…" },
+
+      { part: "Часть 3", loc: "Старый заброшенный завод — рассвет", theme: "dawn", fx: "flash", sfx: "☀️ ВСПЫШКА РАССВЕТА",
+        narration: "Солнце касается её кожи — БАХ! Ослепительная вспышка выбивает остатки стёкол, по цеху разлетается облако тёмно-багрового пепла, а по бетону со звоном катится старинное серебряное кольцо. Соня Красная ушла навсегда." },
+
+      { part: "Часть 3", loc: "Финал 3-й части — утро", theme: "rage", fx: "shake", sfx: "📱 ТЕЛЕФОН В ЩЕПКИ",
+        narration: "Соня бредёт по улице, сжимая живот. Алина строчит Эдику «Прости, я люблю тебя», в бешенстве стирает и швыряет телефон об стену так, что отлетает штукатурка. Эдик в темноте пробивает кулаком дыру в гипсокартоне." },
+
+      { part: "Часть 3", loc: "Финал 3-й части — кухня Марка", theme: "rage", fx: "shake", sfx: "🍽️ ПОСУДА НА ПОЛ",
+        narration: "Марк одним движением сметает всю посуду со стола, встаёт босиком прямо на острые осколки, даже не морщась, и шепчет с лицом маньяка:",
+        speaker: "Марк", color: "c-mark",
+        text: "Это было только начало." },
+
+      { part: "Часть 3", loc: "Финал 3-й части — другой конец города", theme: "vampire", fx: "vampire",
+        narration: "Посреди пустой улицы Коля резко сгибается, сплёвывая кровь — он почувствовал, как сестра рассыпалась в прах. Его глаза вспыхивают как две красные фары. Нечеловеческим прыжком он взлетает на крышу и несётся к заводу…" },
+
+      // ================= ЧАСТЬ 4 =================
+      { type: "chapter", part: "ЧАСТЬ 4", title: "ПЕПЕЛ, КРОВЬ И ПОЛНОЕ БЕЗУМИЕ", sub: "Подземка, семь тестов, поехавший Марк и дикий разнос у Эдика.", theme: "passion" },
+
+      { part: "Часть 4", loc: "Старый заброшенный завод — утро", theme: "vampire", fx: "shake", sfx: "🚪 ДВЕРЬ С ПЕТЕЛЬ",
+        narration: "Коля выбивает железную дверь с петель, влетает в цех и тормозит прямо в куче тёмно-багрового пепла. Опоздал на пару минут. Находит ещё горячее серебряное кольцо, смотрит на бочку — и всё понимает: сестра сгорела специально, прикрывая его." },
+
+      { part: "Часть 4", loc: "Старый заброшенный завод — утро", theme: "vampire", fx: "shake", sfx: "🐺 НЕЧЕЛОВЕЧЕСКИЙ ВОЙ",
+        narration: "Коля задирает голову и выдаёт такой вой, что с потолка сыплется бетон. Вешает кольцо на шею, одним ударом проламывает ржавый люк в полу и прыгает в тёмный коллектор — буквально залегает на дно, обрывая все связи с миром смертных." },
+
+      { part: "Часть 4", loc: "Квартира Сони — три часа ночи", theme: "rain",
+        narration: "Ванная. Соня сидит на полу как конспиролог: вокруг разложено СЕМЬ положительных тестов, а на стене скотчем приклеен календарь, весь исчерченный красным маркером." },
+
+      { part: "Часть 4", loc: "Квартира Сони — три часа ночи", theme: "rain",
+        narration: "Почти пять недель. В голове прокручивается та вечеринка: балкон, а потом пьяная ночь в пустой комнате с Колей до рассвета и примирение с Марком через два дня. Сроки сходятся в ноль. Она набирает Колю — «Абонент не обслуживается»." },
+
+      { part: "Часть 4", loc: "Квартира Сони — три часа ночи", theme: "vampire",
+        narration: "В памяти снова вспыхивают алые глаза и клыки из двора. Соня в ужасе пялится на свой живот в зеркале:",
+        speaker: "Соня", color: "c-sonya",
+        text: "Господи, да не может там быть маленький вампир… это просто гормоны… это просто гормоны!.." },
+
+      { part: "Часть 4", loc: "Подъезд Алины — сумерки", theme: "rage", fx: "shake", sfx: "💥 УДАР О ПОЧТОВЫЕ ЯЩИКИ",
+        narration: "Из-за мусоропровода прямо на Алину вылетает Марк с красными от бессонницы глазами и абсолютно поехавшей улыбкой. Впечатывает её в ящики, напоминая про звонок за гаражами, когда шантажом выбил из неё правду о вечеринке и адрес Коли." },
+
+      { part: "Часть 4", loc: "Подъезд Алины — сумерки", theme: "rage",
+        speaker: "Марк", color: "c-mark",
+        text: "Я сегодня выломал дверь в его хату! Там голые стены, вековая пыль и ни следа, будто этот чёрт в матрице растворился! Ты его слила?!" },
+
+      { part: "Часть 4", loc: "Подъезд Алины — сумерки", theme: "rage",
+        speaker: "Алина", color: "c-alina",
+        text: "Да я телефон об стену разнесла, псих! Откуда я знаю, куда он провалился?!" },
+
+      { part: "Часть 4", loc: "Подъезд Алины — сумерки", theme: "rage", fx: "shake",
+        narration: "Марк истерически хохочет и вбивает кулак в металл в миллиметре от её уха:",
+        speaker: "Марк", color: "c-mark",
+        text: "Значит, крыса свалила сама. Плевать — из-под земли выкопаю, хоть полгорода сожгу. А с тобой мы ещё не закончили." },
+
+      { part: "Часть 4", loc: "Лестница у квартиры Эдика — поздний вечер", theme: "rain", fx: "shake", sfx: "✊ ГРОХОТ В ДВЕРЬ",
+        narration: "Под ливнем Алина прилетает к Эдику — мокрая, с потёкшей тушью как у енота, сжимая брелок как кастет. Она колотит в дверь обеими руками, пока за стенкой не начинает орать сосед. Дверь распахивается — на пороге злой, невыспавшийся Эдик." },
+
+      { part: "Часть 4", loc: "Прихожая Эдика — поздний вечер", theme: "passion",
+        narration: "Алина просто вталкивает его внутрь и орёт на одном дыхании, тыча брелоком ему в грудь:",
+        speaker: "Алина", color: "c-alina",
+        text: "Да, я конченая! Да, я трусиха! Марк слетел с катушек и чуть не прибил меня в подъезде, Коля испарился как призрак, я разбила телефон — и единственный придурок, о котором я думаю 24 на 7, это ТЫ! Ненавижу тебя за то, что так по тебе с ума схожу! Хочешь — спускай меня с лестницы прямо сейчас!" },
+
+      { part: "Часть 4", loc: "Прихожая Эдика — ночь", theme: "passion", fx: "shake", sfx: "💥 ВЕШАЛКА ЛЕТИТ НА ПОЛ",
+        narration: "У Эдика окончательно срывает крышу.",
+        speaker: "Эдик", color: "c-edik",
+        text: "Заткнись уже ради бога!" },
+
+      { part: "Часть 4", loc: "Квартира Эдика — ночь", theme: "passion", fx: "shake", sfx: "💡 ТОРШЕР ВДРЕБЕЗГИ",
+        narration: "Он хватает её за мокрую куртку, с ноги захлопывает дверь — вешалка с пальто с грохотом падает на пол. Никакой ванили: они впиваются друг в друга в диком, озверевшем поцелуе, будто хотят сожрать друг друга живьём. По дороге в спальню сбивают торшер." },
+
+      { part: "Часть 4", loc: "Спальня Эдика — ночь", theme: "passion",
+        narration: "Мокрая одежда летит во все стороны прямо на ходу. Они продолжают ругаться между жадными, задыхающимися поцелуями:",
+        speaker: "Эдик", color: "c-edik",
+        text: "Ты больная на всю голову!" },
+
+      { part: "Часть 4", loc: "Спальня Эдика — ночь", theme: "passion",
+        speaker: "Алина", color: "c-alina",
+        text: "Сам псих! Только не отпускай!" },
+
+      { part: "Часть 4", loc: "Спальня Эдика — ночь", theme: "passion", fx: "shake", sfx: "🔧 СОСЕД ДОЛБИТ ПО БАТАРЕЕ",
+        narration: "Они с размаху валятся на кровать так, что изголовье долбит в стену. За стеной тут же начинает яростно стучать по батарее сосед — но это только подливает масла в огонь. Спутанные волосы, царапины на его спине, смятые простыни, сбитое хриплое дыхание и чистая, животная, крышесносная страсть." },
+
+      { part: "Часть 4", loc: "Спальня Эдика — пик накала", theme: "passion", fx: "shake", sfx: "🔥 ОДНОВРЕМЕННЫЙ ВЗРЫВ",
+        narration: "Ритм становится бешеным, они держатся друг за друга как утопающие, глаза в глаза. И в одну сумасшедшую секунду их накрывает ОДНОВРЕМЕННО: Алина выгибается с хриплым криком ему в плечо, Эдик глухо рычит сквозь зубы, вжимая её в матрас. Обоих трясёт в один такт, пока сосед в отчаянии лупит по трубе чем-то железным." },
+
+      { part: "Часть 4", loc: "Разгромленная спальня — ночь", theme: "passion",
+        narration: "Они валятся на разгромленную кровать, задыхаясь, мокрые насквозь, смотрят на перевёрнутый торшер, сорванную вешалку — и обоих вдруг пробивает дикий, истерический, освобождающий смех сквозь слёзы." },
+
+      { part: "Часть 4", loc: "Разгромленная спальня — глубокая ночь", theme: "rain",
+        narration: "Под перекошенным одеялом Алина вываливает на Эдика весь этот дурдом: про маньяка Марка, исчезнувшего Колю и беременную Соню на грани психушки. Эдик секунду смотрит в потолок, хмыкает, целует её в растрёпанную макушку и натягивает джинсы:",
+        speaker: "Эдик", color: "c-edik",
+        text: "Короче, всё ясно. Спим два часа, а с утра едем спасать твою подругу, пока этот отбитый не сжёг весь район." },
+
+      { part: "Часть 4", loc: "Финал 4-й части — 3:00 ночи, кухня Сони", theme: "vampire", fx: "vampire", sfx: "🥩 СЫРОЙ СТЕЙК",
+        narration: "Соня как лунатик открывает холодильник в полной темноте. Её взгляд падает на упаковку сырого мяса. На секунду её глаза пугающе блестят от дикого, нечеловеческого голода — она с визгом захлопывает дверцу и сползает по ней на пол." },
+
+      { part: "Часть 4", loc: "Финал 4-й части — комната Марка", theme: "rage", fx: "flash", sfx: "📷 АРХИВ 1924 ГОДА",
+        narration: "Вся стена Марка обклеена фотками и красными нитками, как у классического психопата-детектива. В руках у него вытащенная из архива чёрно-белая фотография 1924 года — и в толпе на заднем плане, в старом пальто, с ТЕМ ЖЕ САМЫМ ЛИЦОМ стоит КОЛЯ. У Марка дёргается глаз:",
+        speaker: "Марк", color: "c-mark",
+        text: "Да вы чё, сука, издеваетесь надо мной?!" },
+
+      { part: "Часть 4", loc: "Последний кадр — заброшенный тоннель метро", theme: "subway", fx: "vampire", sfx: "🚇 ГЛУБИНА ГОРОДА",
+        narration: "Среди сырости, крыс и кромешной тьмы на бетонных рельсах сидит Коля с серебряным кольцом Сони Красной на шее. Вдалеке гудит ночной поезд. В абсолютном мраке медленно вспыхивают два ледяных алых глаза…" },
+
+      {
+        type: "end",
+        title: "КОНЕЦ 4-Й ЧАСТИ",
+        sub: "Соня Красная мертва. Коля на дне. Марк узнал лишнее. Эдик и Алина идут на разборки. Продолжение следует…",
+        theme: "vampire"
+      }
+    ];
+
+    // Индексы глав для меню
+    const CHAPTERS = [];
+    STORY.forEach((item, idx) => {
+      if (item.type === "chapter") CHAPTERS.push({ idx, part: item.part, title: item.title });
+    });
+
+    // Загрузка сохранённого прогресса
+    let current = parseInt(localStorage.getItem("alien_blood_idx") || "0", 10);
+    if (isNaN(current) || current < 0 || current >= STORY.length) current = 0;
+
+    const appEl = document.getElementById("app");
+    const contentEl = document.getElementById("content");
+    const progressEl = document.getElementById("progress");
+    const partBadge = document.getElementById("part-badge");
+    const locBadge = document.getElementById("loc-badge");
+    const counterEl = document.getElementById("counter");
+    const flashEl = document.getElementById("flash-overlay");
+    const modalEl = document.getElementById("modal");
+    const chapterListEl = document.getElementById("chapter-list");
+
+    // Рендер меню глав
+    CHAPTERS.forEach(ch => {
+      const btn = document.createElement("button");
+      btn.className = "chap-btn";
+      btn.innerHTML = `<span>${ch.part}</span>${ch.title}`;
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        goTo(ch.idx);
+        modalEl.classList.remove("open");
+      };
+      chapterListEl.appendChild(btn);
+    });
+
+    const resetBtn = document.createElement("button");
+    resetBtn.className = "chap-btn";
+    resetBtn.style.marginTop = "6px";
+    resetBtn.style.textAlign = "center";
+    resetBtn.textContent = "↺ Начать с самого начала";
+    resetBtn.onclick = (e) => {
+      e.stopPropagation();
+      goTo(0);
+      modalEl.classList.remove("open");
+    };
+    chapterListEl.appendChild(resetBtn);
+
+    function triggerFX(fx) {
+      appEl.classList.remove("shake");
+      flashEl.classList.remove("run");
+      document.body.classList.remove("fx-vampire");
+
+      if (fx === "shake") {
+        void appEl.offsetWidth;
+        appEl.classList.add("shake");
+        haptic("heavy");
+      } else if (fx === "flash") {
+        void flashEl.offsetWidth;
+        flashEl.classList.add("run");
+        haptic("medium");
+      } else if (fx === "vampire") {
+        document.body.classList.add("fx-vampire");
+        haptic("medium");
+      } else {
+        haptic("light");
+      }
+    }
+
+    function render() {
+      const slide = STORY[current];
+      localStorage.setItem("alien_blood_idx", String(current));
+
+      // Тема фона
+      document.body.className = "theme-" + (slide.theme || "rain");
+      triggerFX(slide.fx);
+
+      // Прогресс и шапка
+      const pct = ((current + 1) / STORY.length) * 100;
+      progressEl.style.width = pct + "%";
+      counterEl.textContent = `${current + 1} / ${STORY.length}`;
+      partBadge.textContent = slide.part || "ЧУЖАЯ КРОВЬ";
+      locBadge.textContent = slide.loc || (slide.type === "chapter" ? slide.title : "Мистическая драма");
+
+      let html = "";
+
+      if (slide.type === "title") {
+        html = `
+          <div class="card center-card">
+            <div class="blood-title">${slide.title}</div>
+            <div class="subtitle">${slide.sub}</div>
+            <div class="tap-pill">${slide.hint}</div>
+          </div>`;
+      } else if (slide.type === "chapter") {
+        html = `
+          <div class="card center-card">
+            <div class="chapter-num">${slide.part}</div>
+            <div class="chapter-name">${slide.title}</div>
+            <div class="subtitle">${slide.sub}</div>
+            <div class="tap-pill">Тапай дальше →</div>
+          </div>`;
+      } else if (slide.type === "end") {
+        html = `
+          <div class="card center-card">
+            <div class="blood-title" style="font-size:28px;">${slide.title}</div>
+            <div class="subtitle">${slide.sub}</div>
+            <div class="end-btns">
+              <button class="action-btn" id="restart-end">↺ Читать заново</button>
+              <button class="action-btn sec" id="chapters-end">☰ Выбрать часть</button>
+            </div>
+          </div>`;
+      } else {
+        html = `<div class="card">`;
+        if (slide.sfx) html += `<div class="sfx-tag">${slide.sfx}</div>`;
+        if (slide.narration) html += `<div class="narration">${slide.narration}</div>`;
+        if (slide.text) {
+          html += `
+            <div class="dialogue-box">
+              <div class="speaker ${slide.color || 'c-other'}">${slide.speaker}</div>
+              <div class="speech">«${slide.text}»</div>
+            </div>`;
+        }
+        html += `</div>`;
+      }
+
+      contentEl.innerHTML = html;
+
+      // Кнопки на финальном экране
+      const rBtn = document.getElementById("restart-end");
+      const cBtn = document.getElementById("chapters-end");
+      if (rBtn) rBtn.onclick = (e) => { e.stopPropagation(); goTo(0); };
+      if (cBtn) cBtn.onclick = (e) => { e.stopPropagation(); modalEl.classList.add("open"); };
+    }
+
+    function next() {
+      if (current < STORY.length - 1) { current++; render(); }
+    }
+    function prev() {
+      if (current > 0) { current--; render(); }
+    }
+    function goTo(idx) {
+      current = Math.max(0, Math.min(STORY.length - 1, idx));
+      render();
+    }
+
+    // Тап по экрану: левая четверть = назад, остальной экран = дальше!
+    document.getElementById("stage").addEventListener("click", (e) => {
+      if (modalEl.classList.contains("open")) return;
+      const x = e.clientX;
+      if (x < window.innerWidth * 0.25) prev();
+      else next();
+    });
+
+    // Управление с клавиатуры на ПК (Пробел / Стрелки)
+    document.addEventListener("keydown", (e) => {
+      if (modalEl.classList.contains("open")) return;
+      if (e.code === "Space" || e.code === "ArrowRight" || e.code === "Enter") {
+        e.preventDefault(); next();
+      } else if (e.code === "ArrowLeft") {
+        e.preventDefault(); prev();
+      }
+    });
+
+    // Меню глав
+    document.getElementById("open-menu").addEventListener("click", (e) => {
+      e.stopPropagation();
+      modalEl.classList.add("open");
+    });
+    document.getElementById("close-menu").addEventListener("click", (e) => {
+      e.stopPropagation();
+      modalEl.classList.remove("open");
+    });
+    modalEl.addEventListener("click", (e) => {
+      if (e.target === modalEl) modalEl.classList.remove("open");
+    });
+
+    render();
+  </script>
+</body>
+</html>
