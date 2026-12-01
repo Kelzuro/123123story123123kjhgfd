@@ -12,11 +12,8 @@
       background: #07070b; color: #f2f2f7;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
-
-    /* Фоны под атмосферу сцены */
     #bg {
-      position: fixed; inset: 0; z-index: 0;
-      transition: background 0.7s ease;
+      position: fixed; inset: 0; z-index: 0; transition: background 0.7s ease;
       background: radial-gradient(circle at 50% 20%, #1a1a2e 0%, #07070b 75%);
     }
     body.theme-rain #bg    { background: radial-gradient(circle at 50% 15%, #162238 0%, #06080f 80%); }
@@ -27,11 +24,9 @@
     body.theme-passion #bg { background: radial-gradient(circle at 50% 40%, #4a0d26 0%, #170610 60%, #07050a 95%); }
     body.theme-subway #bg  { background: radial-gradient(circle at 50% 80%, #1c0509 0%, #040507 75%); }
 
-    /* Вампирская виньетка */
     #vampire-glow {
       position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
-      box-shadow: inset 0 0 110px rgba(255, 0, 40, 0.7);
-      transition: opacity 0.5s ease;
+      box-shadow: inset 0 0 110px rgba(255, 0, 40, 0.7); transition: opacity 0.5s ease;
     }
     body.theme-vampire #vampire-glow, body.fx-vampire #vampire-glow {
       opacity: 1; animation: vampPulse 2s infinite alternate;
@@ -41,18 +36,10 @@
       to   { box-shadow: inset 0 0 140px rgba(255, 0, 45, 0.85); }
     }
 
-    /* Вспышка */
-    #flash-overlay {
-      position: fixed; inset: 0; z-index: 50; pointer-events: none;
-      background: #fff; opacity: 0;
-    }
+    #flash-overlay { position: fixed; inset: 0; z-index: 50; pointer-events: none; background: #fff; opacity: 0; }
     #flash-overlay.run { animation: flashAnim 0.55s ease-out; }
-    @keyframes flashAnim {
-      0% { opacity: 0.95; }
-      100% { opacity: 0; }
-    }
+    @keyframes flashAnim { 0% { opacity: 0.95; } 100% { opacity: 0; } }
 
-    /* Тряска */
     #app.shake { animation: shakeAnim 0.4s cubic-bezier(.36,.07,.19,.97) both; }
     @keyframes shakeAnim {
       10%, 90% { transform: translate3d(-4px, 2px, 0); }
@@ -61,355 +48,151 @@
       40%, 60% { transform: translate3d(8px, -2px, 0); }
     }
 
-    #app {
-      position: relative; z-index: 10;
-      width: 100%; height: 100%;
-      display: flex; flex-direction: column;
-      max-width: 620px; margin: 0 auto;
-    }
-
-    /* Верхняя панель как в сторис */
-    header {
-      padding: 12px 14px 8px;
-      display: flex; flex-direction: column; gap: 10px;
-      z-index: 20;
-    }
-    .progress-track {
-      width: 100%; height: 3px; background: rgba(255,255,255,0.16);
-      border-radius: 99px; overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%; width: 0%; background: linear-gradient(90deg, #ff1e56, #ff6b6b);
-      transition: width 0.25s ease;
-    }
-    .top-bar {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    }
-    .meta {
-      display: flex; flex-direction: column; gap: 2px; min-width: 0;
-    }
-    .part-badge {
-      font-size: 11px; font-weight: 800; letter-spacing: 1.4px;
-      text-transform: uppercase; color: #ff476f;
-    }
-    .loc-badge {
-      font-size: 13px; color: rgba(255,255,255,0.68);
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
+    #app { position: relative; z-index: 10; width: 100%; height: 100%; display: flex; flex-direction: column; max-width: 620px; margin: 0 auto; }
+    header { padding: 12px 14px 8px; display: flex; flex-direction: column; gap: 10px; z-index: 20; }
+    .progress-track { width: 100%; height: 3px; background: rgba(255,255,255,0.16); border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #ff1e56, #ff6b6b); transition: width 0.25s ease; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .part-badge { font-size: 11px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: #ff476f; }
+    .loc-badge { font-size: 13px; color: rgba(255,255,255,0.68); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .menu-btn {
-      background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.16);
-      color: #fff; padding: 7px 13px; border-radius: 11px;
-      font-size: 13px; font-weight: 700; cursor: pointer; flex-shrink: 0;
-      display: flex; align-items: center; gap: 6px;
-      transition: background 0.15s ease, transform 0.15s ease;
+      background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.16); color: #fff;
+      padding: 7px 13px; border-radius: 11px; font-size: 13px; font-weight: 700; cursor: pointer; flex-shrink: 0;
     }
     .menu-btn:active { transform: scale(0.95); background: rgba(255,255,255,0.2); }
 
-    /* Основная кликабельная сцена */
-    #stage {
-      flex: 1; display: flex; flex-direction: column; justify-content: center;
-      padding: 18px 20px 30px; cursor: pointer; position: relative;
-      overflow-y: auto;
-    }
+    #stage { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 18px 20px 30px; cursor: pointer; position: relative; overflow-y: auto; }
+    .card { animation: fadeUp 0.26s ease-out; display: flex; flex-direction: column; gap: 14px; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 
-    .card {
-      animation: fadeUp 0.26s ease-out;
-      display: flex; flex-direction: column; gap: 14px;
-    }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(14px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Заглавный, главочный и финальный экраны */
     .center-card { text-align: center; align-items: center; gap: 14px; }
     .blood-title {
-      font-size: 38px; font-weight: 900; letter-spacing: 3px;
-      text-transform: uppercase; line-height: 1.15;
-      background: linear-gradient(180deg, #ffffff 10%, #ff2a55 95%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      font-size: 38px; font-weight: 900; letter-spacing: 3px; text-transform: uppercase; line-height: 1.15;
+      background: linear-gradient(180deg, #ffffff 10%, #ff2a55 95%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       text-shadow: 0 0 35px rgba(255, 25, 65, 0.35);
     }
-    .chapter-num {
-      font-size: 13px; font-weight: 800; letter-spacing: 3px;
-      color: #ff2e55; text-transform: uppercase;
-    }
-    .chapter-name {
-      font-size: 26px; font-weight: 900; letter-spacing: 0.8px; line-height: 1.22;
-    }
-    .subtitle {
-      font-size: 15px; color: rgba(255,255,255,0.74); max-width: 360px; line-height: 1.55;
-    }
+    .chapter-num { font-size: 13px; font-weight: 800; letter-spacing: 3px; color: #ff2e55; text-transform: uppercase; }
+    .chapter-name { font-size: 26px; font-weight: 900; letter-spacing: 0.8px; line-height: 1.22; }
+    .subtitle { font-size: 15px; color: rgba(255,255,255,0.74); max-width: 360px; line-height: 1.55; }
     .tap-pill {
       margin-top: 10px; padding: 10px 20px; border-radius: 99px;
       background: rgba(255, 30, 86, 0.2); border: 1px solid rgba(255, 30, 86, 0.55);
-      color: #ff8aa5; font-size: 13px; font-weight: 700; letter-spacing: 0.5px;
-      animation: pulseBtn 1.8s infinite;
+      color: #ff8aa5; font-size: 13px; font-weight: 700; animation: pulseBtn 1.8s infinite;
     }
-    @keyframes pulseBtn {
-      0%, 100% { transform: scale(1); opacity: 0.9; }
-      50% { transform: scale(1.04); opacity: 1; }
-    }
+    @keyframes pulseBtn { 0%, 100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(1.04); opacity: 1; } }
 
-    /* Превью конца главы */
     .done-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 6px 14px; border-radius: 99px;
-      background: rgba(34, 197, 94, 0.16);
-      border: 1px solid rgba(34, 197, 94, 0.5);
-      color: #4ade80; font-size: 12px; font-weight: 800; letter-spacing: 1px;
-      text-transform: uppercase;
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 99px;
+      background: rgba(34, 197, 94, 0.16); border: 1px solid rgba(34, 197, 94, 0.5);
+      color: #4ade80; font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
     }
-    .divider {
-      width: 72px; height: 2px; border-radius: 99px;
-      background: linear-gradient(90deg, transparent, #ff2e55, transparent);
-    }
+    .divider { width: 72px; height: 2px; border-radius: 99px; background: linear-gradient(90deg, transparent, #ff2e55, transparent); }
     .next-preview-box {
-      width: 100%; max-width: 360px; margin-top: 4px;
-      padding: 13px 16px; border-radius: 16px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      text-align: left;
+      width: 100%; max-width: 360px; margin-top: 4px; padding: 13px 16px; border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); text-align: left;
     }
-    .next-preview-label {
-      font-size: 11px; font-weight: 800; letter-spacing: 1.5px;
-      color: #ff5c7c; text-transform: uppercase; margin-bottom: 4px;
-    }
-    .next-preview-title {
-      font-size: 15px; font-weight: 800; color: #fff;
-    }
-    .end-btns {
-      display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; justify-content: center;
-      width: 100%; max-width: 360px;
-    }
+    .next-preview-label { font-size: 11px; font-weight: 800; letter-spacing: 1.5px; color: #ff5c7c; text-transform: uppercase; margin-bottom: 4px; }
+    .next-preview-title { font-size: 15px; font-weight: 800; color: #fff; }
+    .end-btns { display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; justify-content: center; width: 100%; max-width: 360px; }
     .action-btn {
-      flex: 1; min-width: 140px;
-      padding: 13px 18px; border-radius: 13px; border: none; cursor: pointer;
-      font-size: 14px; font-weight: 800; color: #fff;
-      background: linear-gradient(135deg, #ff1e56, #d9043d);
+      flex: 1; min-width: 140px; padding: 13px 18px; border-radius: 13px; border: none; cursor: pointer;
+      font-size: 14px; font-weight: 800; color: #fff; background: linear-gradient(135deg, #ff1e56, #d9043d);
       box-shadow: 0 6px 20px rgba(255, 30, 86, 0.3);
-      transition: transform 0.15s ease;
     }
     .action-btn:active { transform: scale(0.96); }
-    .action-btn.sec {
-      flex: 0 0 auto; min-width: 0;
-      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.14);
-      box-shadow: none;
-    }
+    .action-btn.sec { flex: 0 0 auto; min-width: 0; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.14); box-shadow: none; }
 
-    /* Текст сцены и реплики */
     .narration {
-      font-size: 16.5px; line-height: 1.58; color: rgba(240, 240, 248, 0.88);
-      font-style: italic;
-      background: rgba(255,255,255,0.045);
-      border-left: 3px solid rgba(255,255,255,0.28);
+      font-size: 16.5px; line-height: 1.58; color: rgba(240, 240, 248, 0.88); font-style: italic;
+      background: rgba(255,255,255,0.045); border-left: 3px solid rgba(255,255,255,0.28);
       padding: 14px 16px; border-radius: 0 14px 14px 0;
     }
     .dialogue-box {
-      background: rgba(18, 18, 28, 0.86);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 18px; padding: 18px 18px 20px;
-      box-shadow: 0 12px 35px rgba(0,0,0,0.45);
+      background: rgba(18, 18, 28, 0.86); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 18px; padding: 18px 18px 20px; box-shadow: 0 12px 35px rgba(0,0,0,0.45);
     }
-    .speaker {
-      font-size: 13px; font-weight: 900; letter-spacing: 1.2px;
-      text-transform: uppercase; margin-bottom: 8px; display: inline-block;
-    }
-    .speech {
-      font-size: 19px; line-height: 1.48; font-weight: 500; color: #ffffff;
-    }
+    .speaker { font-size: 13px; font-weight: 900; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 8px; display: inline-block; }
+    .speech { font-size: 19px; line-height: 1.48; font-weight: 500; color: #ffffff; }
     .sfx-tag {
-      display: inline-block; align-self: flex-start;
-      font-size: 12px; font-weight: 800; letter-spacing: 1px;
+      display: inline-block; align-self: flex-start; font-size: 12px; font-weight: 800; letter-spacing: 1px;
       text-transform: uppercase; padding: 5px 10px; border-radius: 8px;
-      background: rgba(255, 30, 60, 0.22); color: #ff6b81;
-      border: 1px solid rgba(255, 30, 60, 0.45);
+      background: rgba(255, 30, 60, 0.22); color: #ff6b81; border: 1px solid rgba(255, 30, 60, 0.45);
     }
 
-    /* Цвета персонажей */
-    .c-alina { color: #ff4d88; }
-    .c-edik  { color: #4da6ff; }
-    .c-sonya { color: #c792ff; }
-    .c-mark  { color: #ff3b3b; }
-    .c-kolya { color: #ff1744; }
-    .c-red   { color: #ff003c; text-shadow: 0 0 12px rgba(255,0,60,0.6); }
-    .c-other { color: #ffd166; }
+    .c-alina  { color: #ff4d88; }
+    .c-edik   { color: #4da6ff; }
+    .c-sonya  { color: #c792ff; }
+    .c-mark   { color: #ff3b3b; }
+    .c-kolya  { color: #ff1744; }
+    .c-red    { color: #ff003c; text-shadow: 0 0 12px rgba(255,0,60,0.6); }
+    .c-other  { color: #ffd166; }
+    .c-boris  { color: #2dd4bf; }
+    .c-chicha { color: #fb923c; }
 
-    /* Подвал-подсказка */
-    footer {
-      padding: 0 18px 16px;
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 12px; color: rgba(255,255,255,0.35);
-      pointer-events: none;
-    }
+    footer { padding: 0 18px 16px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: rgba(255,255,255,0.35); pointer-events: none; }
 
-    /* ============ КРАСИВОЕ МЕНЮ ГЛАВ ============ */
     #modal {
-      position: fixed; inset: 0; z-index: 100;
-      background: rgba(4, 4, 9, 0.84); backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      position: fixed; inset: 0; z-index: 100; background: rgba(4, 4, 9, 0.84);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
       display: none; align-items: center; justify-content: center; padding: 18px;
     }
     #modal.open { display: flex; }
-
     .modal-box {
       width: 100%; max-width: 410px; max-height: 90dvh; overflow-y: auto;
       background: linear-gradient(180deg, #171724 0%, #0d0d15 100%);
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      border-top: 2px solid rgba(255, 30, 86, 0.7);
-      border-radius: 24px;
-      padding: 20px 18px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.13); border-top: 2px solid rgba(255, 30, 86, 0.7);
+      border-radius: 24px; padding: 20px 18px 18px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 40px rgba(255, 30, 86, 0.12);
-      display: flex; flex-direction: column; gap: 14px;
-      animation: modalPop 0.22s ease-out;
+      display: flex; flex-direction: column; gap: 14px; animation: modalPop 0.22s ease-out;
     }
-    @keyframes modalPop {
-      from { opacity: 0; transform: scale(0.94) translateY(10px); }
-      to   { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
-    .modal-header {
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
-    }
+    @keyframes modalPop { from { opacity: 0; transform: scale(0.94) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    .modal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .modal-title-wrap { display: flex; flex-direction: column; gap: 3px; }
-    .modal-kicker {
-      font-size: 10px; font-weight: 800; letter-spacing: 2px;
-      text-transform: uppercase; color: #ff476f;
-    }
-    .modal-title {
-      font-size: 21px; font-weight: 900; color: #fff; letter-spacing: 0.3px;
-    }
+    .modal-kicker { font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #ff476f; }
+    .modal-title { font-size: 21px; font-weight: 900; color: #fff; }
     .close-x {
-      width: 34px; height: 34px; border-radius: 50%;
-      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1);
-      color: #d0d0dc; font-size: 16px; cursor: pointer;
+      width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.1); color: #d0d0dc; font-size: 16px; cursor: pointer;
       display: flex; align-items: center; justify-content: center;
-      transition: background 0.15s ease;
     }
-    .close-x:active { background: rgba(255,255,255,0.18); }
-
-    /* Общая полоска прогресса в меню */
-    .menu-stats {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.07);
-      border-radius: 14px; padding: 11px 13px;
-      display: flex; flex-direction: column; gap: 7px;
-    }
-    .menu-stats-top {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 12px; color: rgba(255,255,255,0.7); font-weight: 600;
-    }
+    .menu-stats { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); border-radius: 14px; padding: 11px 13px; display: flex; flex-direction: column; gap: 7px; }
+    .menu-stats-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: rgba(255,255,255,0.7); font-weight: 600; }
     .menu-stats-count { color: #4ade80; font-weight: 800; }
-    .menu-bar {
-      width: 100%; height: 6px; border-radius: 99px;
-      background: rgba(255,255,255,0.1); overflow: hidden;
-    }
-    .menu-bar-fill {
-      height: 100%; width: 0%; border-radius: 99px;
-      background: linear-gradient(90deg, #22c55e, #4ade80);
-      transition: width 0.35s ease;
-    }
+    .menu-bar { width: 100%; height: 6px; border-radius: 99px; background: rgba(255,255,255,0.1); overflow: hidden; }
+    .menu-bar-fill { height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, #22c55e, #4ade80); transition: width 0.35s ease; }
 
-    /* Список глав */
-    #chapter-list {
-      display: flex; flex-direction: column; gap: 10px;
-    }
-    .chap-btn {
-      width: 100%; text-align: left; padding: 13px 14px; border-radius: 16px;
-      display: flex; align-items: center; gap: 13px;
-      cursor: pointer; position: relative; overflow: hidden;
-      transition: transform 0.15s ease, filter 0.15s ease;
-    }
+    #chapter-list { display: flex; flex-direction: column; gap: 10px; }
+    .chap-btn { width: 100%; text-align: left; padding: 13px 14px; border-radius: 16px; display: flex; align-items: center; gap: 13px; cursor: pointer; }
     .chap-btn:active { transform: scale(0.975); }
+    .chap-icon { width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 900; }
+    .chap-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+    .chap-num-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .chap-label { font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; }
+    .chap-status-pill { font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 99px; white-space: nowrap; }
+    .chap-title { font-size: 14px; font-weight: 800; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .chap-icon {
-      width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 15px; font-weight: 900;
-    }
-    .chap-info {
-      flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px;
-    }
-    .chap-num-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    }
-    .chap-label {
-      font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase;
-    }
-    .chap-status-pill {
-      font-size: 10px; font-weight: 800; letter-spacing: 0.4px;
-      padding: 3px 8px; border-radius: 99px; white-space: nowrap;
-    }
-    .chap-title {
-      font-size: 14px; font-weight: 800; line-height: 1.25;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-
-    /* 🟢 СТАТУС: ПРОЧИТАНА (ЗЕЛЁНАЯ + ГАЛОЧКА) */
-    .chap-btn.status-done {
-      background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(16, 185, 129, 0.06));
-      border: 1px solid rgba(34, 197, 94, 0.55);
-      box-shadow: 0 4px 16px rgba(34, 197, 94, 0.1);
-    }
-    .chap-btn.status-done .chap-icon {
-      background: #22c55e; color: #052e16; font-size: 18px;
-      box-shadow: 0 0 14px rgba(34, 197, 94, 0.45);
-    }
+    .chap-btn.status-done { background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(16, 185, 129, 0.06)); border: 1px solid rgba(34, 197, 94, 0.55); }
+    .chap-btn.status-done .chap-icon { background: #22c55e; color: #052e16; font-size: 18px; box-shadow: 0 0 14px rgba(34, 197, 94, 0.45); }
     .chap-btn.status-done .chap-label { color: #4ade80; }
     .chap-btn.status-done .chap-title { color: #f0fdf4; }
-    .chap-btn.status-done .chap-status-pill {
-      background: rgba(34, 197, 94, 0.22); color: #86efac;
-      border: 1px solid rgba(34, 197, 94, 0.38);
-    }
+    .chap-btn.status-done .chap-status-pill { background: rgba(34, 197, 94, 0.22); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.38); }
 
-    /* 🟡 СТАТУС: ЧИТАЕТСЯ (ЖЁЛТАЯ) */
-    .chap-btn.status-reading {
-      background: linear-gradient(135deg, rgba(250, 204, 21, 0.22), rgba(245, 158, 11, 0.07));
-      border: 1px solid rgba(250, 204, 21, 0.65);
-      box-shadow: 0 4px 18px rgba(250, 204, 21, 0.14);
-    }
-    .chap-btn.status-reading .chap-icon {
-      background: #facc15; color: #422006; font-size: 14px;
-      box-shadow: 0 0 14px rgba(250, 204, 21, 0.45);
-    }
+    .chap-btn.status-reading { background: linear-gradient(135deg, rgba(250, 204, 21, 0.22), rgba(245, 158, 11, 0.07)); border: 1px solid rgba(250, 204, 21, 0.65); }
+    .chap-btn.status-reading .chap-icon { background: #facc15; color: #422006; font-size: 14px; box-shadow: 0 0 14px rgba(250, 204, 21, 0.45); }
     .chap-btn.status-reading .chap-label { color: #fde047; }
     .chap-btn.status-reading .chap-title { color: #fefce8; }
-    .chap-btn.status-reading .chap-status-pill {
-      background: rgba(250, 204, 21, 0.22); color: #fef08a;
-      border: 1px solid rgba(250, 204, 21, 0.4);
-    }
+    .chap-btn.status-reading .chap-status-pill { background: rgba(250, 204, 21, 0.22); color: #fef08a; border: 1px solid rgba(250, 204, 21, 0.4); }
 
-    /* ⚪ СТАТУС: НЕ ДОШЁЛ (СЕРАЯ) */
-    .chap-btn.status-unread {
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    .chap-btn.status-unread .chap-icon {
-      background: rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.45);
-    }
+    .chap-btn.status-unread { background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.1); }
+    .chap-btn.status-unread .chap-icon { background: rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.45); }
     .chap-btn.status-unread .chap-label { color: rgba(255, 255, 255, 0.4); }
     .chap-btn.status-unread .chap-title { color: rgba(255, 255, 255, 0.62); }
-    .chap-btn.status-unread .chap-status-pill {
-      background: rgba(255, 255, 255, 0.07); color: rgba(255, 255, 255, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
+    .chap-btn.status-unread .chap-status-pill { background: rgba(255, 255, 255, 0.07); color: rgba(255, 255, 255, 0.45); border: 1px solid rgba(255, 255, 255, 0.08); }
 
-    /* Кнопки управления внизу меню */
-    .menu-footer {
-      display: flex; gap: 8px; padding-top: 4px;
-      border-top: 1px solid rgba(255,255,255,0.08);
-    }
-    .menu-sub-btn {
-      flex: 1; padding: 11px 10px; border-radius: 12px;
-      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
-      color: rgba(255,255,255,0.82); font-size: 12.5px; font-weight: 700;
-      cursor: pointer; text-align: center;
-    }
-    .menu-sub-btn:active { background: rgba(255,255,255,0.14); }
-    .menu-sub-btn.danger {
-      color: #ff7b93; border-color: rgba(255, 59, 92, 0.25);
-      background: rgba(255, 30, 86, 0.08);
-    }
+    .menu-footer { display: flex; gap: 8px; padding-top: 4px; border-top: 1px solid rgba(255,255,255,0.08); }
+    .menu-sub-btn { flex: 1; padding: 11px 10px; border-radius: 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.82); font-size: 12.5px; font-weight: 700; cursor: pointer; text-align: center; }
+    .menu-sub-btn.danger { color: #ff7b93; border-color: rgba(255, 59, 92, 0.25); background: rgba(255, 30, 86, 0.08); }
   </style>
 </head>
 <body class="theme-rain">
@@ -428,39 +211,21 @@
         <button class="menu-btn" id="open-menu">☰ Главы</button>
       </div>
     </header>
-
-    <main id="stage">
-      <div id="content"></div>
-    </main>
-
-    <footer>
-      <span>← Назад (левый край)</span>
-      <span id="counter">1 / 1</span>
-      <span>Дальше (тап) →</span>
-    </footer>
+    <main id="stage"><div id="content"></div></main>
+    <footer><span>← Назад (левый край)</span><span id="counter">1 / 1</span><span>Дальше (тап) →</span></footer>
   </div>
 
-  <!-- Красивое меню выбора глав -->
   <div id="modal">
     <div class="modal-box" id="modal-box">
       <div class="modal-header">
-        <div class="modal-title-wrap">
-          <div class="modal-kicker">ЧУЖАЯ КРОВЬ</div>
-          <div class="modal-title">Выбор главы</div>
-        </div>
+        <div class="modal-title-wrap"><div class="modal-kicker">ЧУЖАЯ КРОВЬ</div><div class="modal-title">Выбор главы</div></div>
         <button class="close-x" id="close-menu">✕</button>
       </div>
-
       <div class="menu-stats">
-        <div class="menu-stats-top">
-          <span>Прогресс чтения</span>
-          <span class="menu-stats-count" id="stats-count">0 из 5 глав</span>
-        </div>
+        <div class="menu-stats-top"><span>Прогресс чтения</span><span class="menu-stats-count" id="stats-count">0 из 6 глав</span></div>
         <div class="menu-bar"><div class="menu-bar-fill" id="stats-bar"></div></div>
       </div>
-
       <div id="chapter-list"></div>
-
       <div class="menu-footer">
         <button class="menu-sub-btn" id="btn-to-start">↺ На титульный</button>
         <button class="menu-sub-btn danger" id="btn-reset-all">🗑 Сбросить статусы</button>
@@ -469,625 +234,183 @@
   </div>
 
   <script>
-    // Инициализация Telegram WebApp
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-      try { tg.setHeaderColor('#07070b'); tg.setBackgroundColor('#07070b'); } catch(e) {}
-    }
-
+    if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor('#07070b'); tg.setBackgroundColor('#07070b'); } catch(e) {} }
     function haptic(type = 'light') {
       if (tg && tg.HapticFeedback) {
-        try {
-          if (type === 'success') tg.HapticFeedback.notificationOccurred('success');
-          else tg.HapticFeedback.impactOccurred(type);
-        } catch(e) {}
+        try { if (type === 'success') tg.HapticFeedback.notificationOccurred('success'); else tg.HapticFeedback.impactOccurred(type); } catch(e) {}
       }
     }
 
-    // ПОЛНЫЙ СЦЕНАРИЙ С ДИАЛОГАМИ (ГЛАВЫ 1–5)
     const STORY = [
-      {
-        type: "title", chap: 0,
-        title: "ЧУЖАЯ КРОВЬ",
-        sub: "Мистическая трэш-драма с вампирами, истериками, изменами и сломанной мебелью. Главы 1–5.",
-        hint: "Тапай по экрану, чтобы листать →",
-        theme: "vampire"
-      },
+      { type: "title", chap: 0, title: "ЧУЖАЯ КРОВЬ", sub: "Мистическая трэш-драма с истериками, изменами и жёстким кринжем. Главы 1–6.", hint: "Тапай по экрану, чтобы листать →", theme: "vampire" },
 
       // ================= ГЛАВА 1 =================
       { type: "chapter", chap: 1, part: "ГЛАВА 1", title: "НАДЛОМ", sub: "Зависть, дождь, балкон и пятисотлетняя тайна.", theme: "rain" },
-
-      { chap: 1, part: "Глава 1", loc: "Кафе — вечер", theme: "rain",
-        narration: "За запотевшим стеклом кафе тепло и шумно. Соня и Марк смеются так счастливо, что от этого аж зубы сводит. Чуть в стороне, как двое третьих лишних, сидят Алина и Коля." },
-
-      { chap: 1, part: "Глава 1", loc: "Крыльцо кафе — дождь", theme: "rain",
-        narration: "Алина не выдерживает, выскакивает на крыльцо под мелкий ледяной дождь — и нос к носу сталкивается с Эдиком. На секунду между ними натягивается густая, искрящая тишина." },
-
-      { chap: 1, part: "Глава 1", loc: "Крыльцо кафе — дождь", theme: "rain",
-        speaker: "Эдик", color: "c-edik",
-        text: "Алин… слушай, я давно хотел тебе сказать… Короче, ты мне…" },
-
-      { chap: 1, part: "Глава 1", loc: "Крыльцо кафе — дождь", theme: "rain",
-        speaker: "Алина", color: "c-alina",
-        text: "Что «я тебе»? Рожай быстрее, я тут вообще-то мёрзну." },
-
-      { chap: 1, part: "Глава 1", loc: "Крыльцо кафе — дождь", theme: "rain",
-        narration: "Эдик сбивается, отводит глаза и нервно усмехается, резко сворачивая в защитную шутку.",
-        speaker: "Эдик", color: "c-edik",
-        text: "Что ты мне косарь с прошлой пятницы торчишь! Ладно, забей, пошли внутрь, промокнешь." },
-
-      { chap: 1, part: "Глава 1", loc: "Крыльцо кафе — дождь", theme: "rain",
-        narration: "Эдик уходит в кафе. Алина остаётся одна под дождём. Через стекло видно, как Марк нежно целует Соню. В глазах Алины вспыхивает чёрная, жгучая зависть." },
-
-      { chap: 1, part: "Глава 1", loc: "Вечеринка — неделю спустя, ночь", theme: "party",
-        narration: "Басы долбят в стены. На кухне Соня нервно сжимает стакан — они с Марком только что поругались из-за какой-то ерунды. Рядом, как ласковый чёрт, тут же возникает Алина." },
-
-      { chap: 1, part: "Глава 1", loc: "Вечеринка — ночь", theme: "party",
-        speaker: "Алина", color: "c-alina",
-        text: "Сонь, ну ты серьёзно? Марк вообще берега попутал, решил, что ты никуда от него не денешься. А вот Коля на тебя весь вечер смотрит так, будто готов сожрать." },
-
-      { chap: 1, part: "Глава 1", loc: "Вечеринка — ночь", theme: "party",
-        speaker: "Соня", color: "c-sonya",
-        text: "Алин, прекрати, я люблю Марка…" },
-
-      { chap: 1, part: "Глава 1", loc: "Вечеринка — ночь", theme: "party",
-        speaker: "Алина", color: "c-alina",
-        text: "Вот и встряхни его! Выйди с Колей на балкон, пусть Марк хоть раз поревнует по-настоящему. Хуже точно не будет." },
-
-      { chap: 1, part: "Глава 1", loc: "Балкон — ночь", theme: "party", fx: "flash", sfx: "📸 ЩЁЛК! ВСПЫШКА КАМЕРЫ",
-        narration: "Алкоголь и обида берут верх. На холодном балконе Соня поддаётся и целуется с Колей. В щель приоткрытой двери их застают знакомые — телефон успевает поймать идеальный кадр. Алина смотрит на это с мстительной, горькой усмешкой." },
-
-      { chap: 1, part: "Глава 1", loc: "Вечеринка — глубокая ночь", theme: "party",
-        narration: "Но на балконе всё не закончилось. В тумане обиды и спиртного Соня так и не поехала домой — в ту ночь она осталась с Колей в пустой комнате на втором этаже до самого рассвета…" },
-
-      { chap: 1, part: "Глава 1", loc: "Двор Марка — следующий день", theme: "rain",
-        narration: "Утром фото доходит до Марка. Алина в панике прибегает к нему во двор, тараторя, что это глупость, ракурс неудачный и вообще ничего не было." },
-
-      { chap: 1, part: "Глава 1", loc: "Двор Марка — следующий день", theme: "rain",
-        speaker: "Марк", color: "c-mark",
-        text: "Алин, выдохни. Всё нормально, я не в обиде. Бывает." },
-
-      { chap: 1, part: "Глава 1", loc: "За углом дома — секунду спустя", theme: "rage", fx: "shake", sfx: "💥 УДАР О БЕТОН",
-        narration: "Алина с облегчением уходит. Марк заворачивает за угол, со всей дури бьёт ладонью о шершавый бетон, сдирая кожу в кровь, и шипит сквозь зубы:",
-        speaker: "Марк", color: "c-mark",
-        text: "Я вам обоим этого не прощу. Никогда." },
-
-      { chap: 1, part: "Глава 1", loc: "Квартира компании — вечер", theme: "party",
-        narration: "Чтобы переключить внимание, Алина снова устраивает шоу: подталкивает Колю «подкатить» к тихой девушке в тёмном капюшоне — Соне Красной, сидящей в углу. Компания подхватывает смешки." },
-
-      { chap: 1, part: "Глава 1", loc: "Квартира компании — вечер", theme: "party",
-        speaker: "Коля", color: "c-kolya",
-        text: "Фу, вы серьёзно? Да на неё без слёз не взглянешь." },
-
-      { chap: 1, part: "Глава 1", loc: "Квартира компании — вечер", theme: "party",
-        narration: "Все ржут. Алина оборачивается и ловит тяжёлый, брезгливый взгляд Эдика — улыбка моментально слетает с её лица. А Коля, когда никто не смотрит, бросает на Соню Красную взгляд, полный тёмной, болезненной нежности." },
-
-      { chap: 1, part: "Глава 1", loc: "Заброшенная крыша — полночь", theme: "vampire", fx: "vampire", sfx: "🩸 МАСКИ СБРОШЕНЫ",
-        narration: "На самом краю крыши под ночным ветром Коля и Соня Красная больше не притворяются. В темноте их глаза вспыхивают слепящим алым, блестят острые клыки. Они — 500-летние вампиры, брат и сестра, веками связанные запретной любовью и вынужденные скрываться под чужими ролями." },
-
-      { chap: 1, part: "Глава 1", loc: "Заброшенная крыша — полночь", theme: "vampire",
-        speaker: "Соня Красная", color: "c-red",
-        text: "Ты совсем с ума сошёл?! Пять веков мы прячемся, как тени, а ты полез к смертной девчонке на глазах у всех?!" },
-
-      { chap: 1, part: "Глава 1", loc: "Заброшенная крыша — полночь", theme: "vampire",
-        narration: "Коля ловит её запястье и прижимает ладонь к своей ледяной, небьющейся груди.",
-        speaker: "Коля", color: "c-kolya",
-        text: "Клянусь вечностью — за пятьсот лет я любил только тебя. Я просто не выдержал… сидеть рядом и делать вид, что ты мне противна." },
-
-      { chap: 1, part: "Глава 1", loc: "Заброшенная крыша — полночь", theme: "vampire",
-        speaker: "Соня Красная", color: "c-red",
-        text: "Эта слабость обойдётся нам слишком дорого, братец." },
-
-      { chap: 1, part: "Глава 1", loc: "Финал 1-й главы — пару недель спустя, ночь", theme: "rain",
-        narration: "Ванная комната. Соня сидит на холодном кафеле перед тестом на беременность. Две яркие полоски. Внутри всё обрывается: после той ночи с Колей она через пару дней помирилась с Марком. Чей это ребёнок?!" },
-
-      { chap: 1, part: "Глава 1", loc: "Финал 1-й главы — лестница у квартиры Эдика", theme: "rain",
-        narration: "Алина стоит у двери Эдика, решаясь позвонить. Слышит шаги за дверью, в панике срывается вниз по ступенькам и роняет свой брелок. Эдик открывает дверь и молча поднимает его на пустой лестнице." },
-
-      { chap: 1, part: "Глава 1", loc: "Финал 1-й главы — комната Марка", theme: "rage",
-        narration: "В полной темноте экран телефона подсвечивает ледяную улыбку Марка. Он приближает фото с балкона.",
-        speaker: "Марк", color: "c-mark",
-        text: "Посмотрим, кто здесь действительно умеет ждать." },
-
-      {
-        type: "chapter_end", chap: 1, part: "ГЛАВА 1",
-        badge: "✓ ГЛАВА 1 ПРОЙДЕНА",
-        title: "КОНЕЦ 1-Й ГЛАВЫ",
-        sub: "Две полоски на тесте, оброненный брелок и ледяная улыбка Марка. Настоящий ад только начинается.",
-        nextLabel: "Далее • Глава 2",
-        nextTitle: "НИКОГО НЕ ЖАЛКО",
-        nextBtn: "К Главе 2 →",
-        theme: "rage"
-      },
+      { chap: 1, part: "Глава 1", loc: "Кафе — вечер", theme: "rain", narration: "За запотевшим стеклом кафе тепло и шумно. Соня и Марк смеются так счастливо, что от этого аж зубы сводит. Чуть в стороне, как двое третьих лишних, сидят Алина и Коля." },
+      { chap: 1, part: "Глава 1", loc: "Крыльцо кафе — дождь", theme: "rain", narration: "Алина не выдерживает, выскакивает на крыльцо под мелкий ледяной дождь — и нос к носу сталкивается с Эдиком. Между ними натягивается густая, искрящая тишина." },
+      { chap: 1, part: "Глава 1", loc: "Крыльцо кафе — дождь", theme: "rain", speaker: "Эдик", color: "c-edik", text: "Алин… слушай, я давно хотел тебе сказать… Короче, ты мне…" },
+      { chap: 1, part: "Глава 1", loc: "Крыльцо кафе — дождь", theme: "rain", speaker: "Алина", color: "c-alina", text: "Что «я тебе»? Рожай быстрее, я тут вообще-то мёрзну." },
+      { chap: 1, part: "Глава 1", loc: "Крыльцо кафе — дождь", theme: "rain", narration: "Эдик сбивается, отводит глаза и нервно усмехается, резко сворачивая в защитную шутку.", speaker: "Эдик", color: "c-edik", text: "Что ты мне косарь с прошлой пятницы торчишь! Ладно, забей, пошли внутрь, промокнешь." },
+      { chap: 1, part: "Глава 1", loc: "Крыльцо кафе — дождь", theme: "rain", narration: "Эдик уходит в кафе. Алина остаётся одна под дождём. Через стекло видно, как Марк нежно целует Соню. В глазах Алины вспыхивает чёрная, жгучая зависть." },
+      { chap: 1, part: "Глава 1", loc: "Вечеринка — неделю спустя, ночь", theme: "party", narration: "Басы долбят в стены. На кухне Соня нервно сжимает стакан — они с Марком только что поругались из-за какой-то ерунды. Рядом, как ласковый чёрт, тут же возникает Алина." },
+      { chap: 1, part: "Глава 1", loc: "Вечеринка — ночь", theme: "party", speaker: "Алина", color: "c-alina", text: "Сонь, ну ты серьёзно? Марк вообще берега попутал, решил, что ты никуда от него не денешься. А вот Коля на тебя весь вечер смотрит так, будто готов сожрать." },
+      { chap: 1, part: "Глава 1", loc: "Вечеринка — ночь", theme: "party", speaker: "Соня", color: "c-sonya", text: "Алин, прекрати, я люблю Марка…" },
+      { chap: 1, part: "Глава 1", loc: "Вечеринка — ночь", theme: "party", speaker: "Алина", color: "c-alina", text: "Вот и встряхни его! Выйди с Колей на балкон, пусть Марк хоть раз поревнует по-настоящему. Хуже точно не будет." },
+      { chap: 1, part: "Глава 1", loc: "Балкон — ночь", theme: "party", fx: "flash", sfx: "📸 ЩЁЛК! ВСПЫШКА КАМЕРЫ", narration: "Алкоголь и обида берут верх. На холодном балконе Соня поддаётся и целуется с Колей. В щель приоткрытой двери их застают знакомые — телефон успевает поймать идеальный кадр. Алина смотрит на это с мстительной, горькой усмешкой." },
+      { chap: 1, part: "Глава 1", loc: "Вечеринка — глубокая ночь", theme: "party", narration: "Но на балконе всё не закончилось. В тумане обиды и спиртного Соня так и не поехала домой — в ту ночь она осталась с Колей в пустой комнате на втором этаже до самого рассвета…" },
+      { chap: 1, part: "Глава 1", loc: "Двор Марка — следующий день", theme: "rain", narration: "Утром фото доходит до Марка. Алина в панике прибегает к нему во двор, тараторя, что это глупость, ракурс неудачный и вообще ничего не было." },
+      { chap: 1, part: "Глава 1", loc: "Двор Марка — следующий день", theme: "rain", speaker: "Марк", color: "c-mark", text: "Алин, выдохни. Всё нормально, я не в обиде. Бывает." },
+      { chap: 1, part: "Глава 1", loc: "За углом дома — секунду спустя", theme: "rage", fx: "shake", sfx: "💥 УДАР О БЕТОН", narration: "Алина с облегчением уходит. Марк заворачивает за угол, со всей дури бьёт ладонью о шершавый бетон, сдирая кожу в кровь, и шипит сквозь зубы:", speaker: "Марк", color: "c-mark", text: "Я вам обоим этого не прощу. Никогда." },
+      { chap: 1, part: "Глава 1", loc: "Квартира компании — вечер", theme: "party", narration: "Чтобы переключить внимание, Алина снова устраивает шоу: подталкивает Колю «подкатить» к тихой девушке в тёмном капюшоне — Соне Красной, сидящей в углу. Компания подхватывает смешки." },
+      { chap: 1, part: "Глава 1", loc: "Квартира компании — вечер", theme: "party", speaker: "Коля", color: "c-kolya", text: "Фу, вы серьёзно? Да на неё без слёз не взглянешь." },
+      { chap: 1, part: "Глава 1", loc: "Квартира компании — вечер", theme: "party", narration: "Все ржут. Алина оборачивается и ловит тяжёлый, брезгливый взгляд Эдика — улыбка моментально слетает с её лица. А Коля, когда никто не смотрит, бросает на Соню Красную взгляд, полный тёмной, болезненной нежности." },
+      { chap: 1, part: "Глава 1", loc: "Заброшенная крыша — полночь", theme: "vampire", fx: "vampire", sfx: "🩸 МАСКИ СБРОШЕНЫ", narration: "На самом краю крыши под ночным ветром Коля и Соня Красная больше не притворяются. В темноте их глаза вспыхивают слепящим алым, блестят острые клыки. Они — 500-летние вампиры, брат и сестра, веками связанные запретной любовью." },
+      { chap: 1, part: "Глава 1", loc: "Заброшенная крыша — полночь", theme: "vampire", speaker: "Соня Красная", color: "c-red", text: "Ты совсем с ума сошёл?! Пять веков мы прячемся, как тени, а ты полез к смертной девчонке на глазах у всех?!" },
+      { chap: 1, part: "Глава 1", loc: "Заброшенная крыша — полночь", theme: "vampire", narration: "Коля ловит её запястье и прижимает ладонь к своей ледяной груди.", speaker: "Коля", color: "c-kolya", text: "Клянусь вечностью — за пятьсот лет я любил только тебя. Я просто не выдержал… сидеть рядом и делать вид, что ты мне противна." },
+      { chap: 1, part: "Глава 1", loc: "Заброшенная крыша — полночь", theme: "vampire", speaker: "Соня Красная", color: "c-red", text: "Эта слабость обойдётся нам слишком дорого, братец." },
+      { chap: 1, part: "Глава 1", loc: "Финал 1-й главы — пару недель спустя, ночь", theme: "rain", narration: "Ванная комната. Соня сидит на холодном кафеле перед тестом на беременность. Две яркие полоски. Внутри всё обрывается: после той ночи с Колей она через пару дней помирилась с Марком. Чей это ребёнок?!" },
+      { chap: 1, part: "Глава 1", loc: "Финал 1-й главы — лестница у квартиры Эдика", theme: "rain", narration: "Алина стоит у двери Эдика, решаясь позвонить. Слышит шаги за дверью, в панике срывается вниз по ступенькам и роняет свой брелок. Эдик открывает дверь и молча поднимает его на пустой лестнице." },
+      { chap: 1, part: "Глава 1", loc: "Финал 1-й главы — комната Марка", theme: "rage", narration: "В полной темноте экран телефона подсвечивает ледяную улыбку Марка. Он приближает фото с балкона.", speaker: "Марк", color: "c-mark", text: "Посмотрим, кто здесь действительно умеет ждать." },
+      { type: "chapter_end", chap: 1, part: "ГЛАВА 1", badge: "✓ ГЛАВА 1 ПРОЙДЕНА", title: "КОНЕЦ 1-Й ГЛАВЫ", sub: "Две полоски на тесте, оброненный брелок и ледяная улыбка Марка. Настоящий ад только начинается.", nextLabel: "Далее • Глава 2", nextTitle: "НИКОГО НЕ ЖАЛКО", nextBtn: "К Главе 2 →", theme: "rage" },
 
       // ================= ГЛАВА 2 =================
       { type: "chapter", chap: 2, part: "ГЛАВА 2", title: "НИКОГО НЕ ЖАЛКО", sub: "Истерика на пороге, клыки под дождём и разбитые в кровь костяшки.", theme: "rage" },
-
-      { chap: 2, part: "Глава 2", loc: "Подъезд Алины — раннее утро", theme: "rage", fx: "shake", sfx: "💥 ДВЕРЬ С ПЕТЕЛЬ",
-        narration: "Соня врывается на порог и со всей силы швыряет пластиковый тест Алине прямо в грудь.",
-        speaker: "Соня", color: "c-sonya",
-        text: "Довольна?! Я беременна и понятия не имею от кого — от Марка или от Коли! Ты сломала мне жизнь просто потому, что сама сгнила от зависти!" },
-
-      { chap: 2, part: "Глава 2", loc: "Подъезд Алины — раннее утро", theme: "rain",
-        narration: "Соня убегает в слезах. Алина остаётся стоять в пустом подъезде, глядя на две полоски в дрожащих руках. Внутри неё что-то с глухим хрустом ломается." },
-
-      { chap: 2, part: "Глава 2", loc: "За гаражами — день", theme: "rain",
-        narration: "Эдик находит разбитую Алину за старыми гаражами и спрашивает, какого чёрта она вчера убежала от его двери. Алина мгновенно включает язвительную стерву.",
-        speaker: "Алина", color: "c-alina",
-        text: "Не играй в спасателя, Эдик. Найди себе нормальную девочку и отвали от меня, пока я и тебя не угробила." },
-
-      { chap: 2, part: "Глава 2", loc: "За гаражами — день", theme: "rage",
-        speaker: "Эдик", color: "c-edik",
-        text: "Хватит нести чушь! Тебе плевать на всех, кого ты сводишь и ссоришь — ты просто до усрачки боишься подпустить хоть кого-то к себе!" },
-
-      { chap: 2, part: "Глава 2", loc: "За гаражами — день", theme: "rain", fx: "shake", sfx: "📱 ВХОДЯЩИЙ: МАРК",
-        narration: "Он перехватывает её за руку — до слёз и признания остаётся секунда. Но экран телефона Алины вспыхивает именем «Марк». Алина бледнеет, вырывается и убегает — ещё не зная, что этим звонком Марк выжмет из неё всю правду под шантажом." },
-
-      { chap: 2, part: "Глава 2", loc: "Сквер — после обеда", theme: "rain",
-        speaker: "Соня", color: "c-sonya",
-        text: "Марк, ну накричи на меня! Пошли меня к чёрту, разбей что-нибудь, только не смотри на меня так, умоляю!" },
-
-      { chap: 2, part: "Глава 2", loc: "Сквер — после обеда", theme: "rain",
-        speaker: "Марк", color: "c-mark",
-        text: "Успокойся, Сонь. Истерики тебе не идут." },
-
-      { chap: 2, part: "Глава 2", loc: "Сквер — после обеда", theme: "rain",
-        narration: "Он разворачивается и ровным, пугающе спокойным шагом уходит по аллее, оставляя её в ледяном оцепенении." },
-
-      { chap: 2, part: "Глава 2", loc: "Заброшенный двор — сумерки, ливень", theme: "vampire",
-        narration: "Под проливным дождём Соня догоняет Колю и хватает его за мокрый рукав.",
-        speaker: "Соня", color: "c-sonya",
-        text: "Коля, стой! Я беременна! По срокам… это может быть твой ребёнок!" },
-
-      { chap: 2, part: "Глава 2", loc: "Заброшенный двор — сумерки", theme: "vampire", fx: "vampire", sfx: "🩸 ХИЩНОЕ ШИПЕНИЕ",
-        narration: "Коля цепенеет от чистого животного ужаса. В ту же секунду из чёрной тени вышагивает Соня Красная. Её глаза полыхают багровым огнём, изо рта сверкают клыки. Звериное шипение разрывает тишину — перепуганная насмерть Соня с визгом убегает в темноту." },
-
-      { chap: 2, part: "Глава 2", loc: "Заброшенный двор — сумерки", theme: "vampire", fx: "shake", sfx: "💥 ТРЕСК БЕТОНА",
-        narration: "Соня Красная хватает брата за горло и впечатывает его в бетонную стену так, что по ней ползут трещины. Впервые сквозь ярость по её щекам текут слёзы.",
-        speaker: "Соня Красная", color: "c-red",
-        text: "Пять веков я терпела унижения ради нашей тайны! А ты предал меня ради ОДНОЙ НОЧИ со смертной?!" },
-
-      { chap: 2, part: "Глава 2", loc: "Заброшенный двор — сумерки", theme: "vampire",
-        speaker: "Коля", color: "c-kolya",
-        text: "Я сломался! Я пятьсот лет не могу даже прикоснуться к тебе на людях! Я сходил с ума!" },
-
-      { chap: 2, part: "Глава 2", loc: "Заброшенный двор — сумерки", theme: "vampire",
-        speaker: "Соня Красная", color: "c-red",
-        text: "Ты подписал нам обоим приговор." },
-
-      { chap: 2, part: "Глава 2", loc: "Заброшенный двор — сумерки", theme: "vampire",
-        narration: "Она растворяется во тьме, оставляя брата одного под дождём." },
-
-      { chap: 2, part: "Глава 2", loc: "Подъезд Алины — поздний вечер", theme: "rain",
-        narration: "Эдик часами ждёт промокшую Алину у её двери, сжимая в руке тот самый брелок. Увидев её, он больше не прячется за шутками — бережно берёт её лицо в ладони.",
-        speaker: "Эдик", color: "c-edik",
-        text: "Хватит бегать, Алин. Я давно тебя люблю. Слышишь? По-настоящему." },
-
-      { chap: 2, part: "Глава 2", loc: "Подъезд Алины — поздний вечер", theme: "rain",
-        narration: "Вся её броня рассыпается в пыль. Алина вжимается ему в грудь и навзрыд рыдает, признаваясь, что сходит по нему с ума…" },
-
-      { chap: 2, part: "Глава 2", loc: "Подъезд Алины — 3 секунды спустя", theme: "rage", fx: "shake", sfx: "💥 СРЫВ",
-        narration: "…но через три секунды её накрывает чёрная волна вины за Соню. В панике Алина со всей силы отталкивает Эдика и орёт на весь подъезд:",
-        speaker: "Алина", color: "c-alina",
-        text: "Отвали от меня! Я чудовище, я специально сломала жизнь лучшей подруге! А с тобой я просто играла от скуки! Слышишь?! Я тебя ненавижу!" },
-
-      { chap: 2, part: "Глава 2", loc: "Подъезд Алины — поздний вечер", theme: "rage", fx: "shake",
-        narration: "Терпение Эдика рвётся с мясом. Он срывается на страшный, полный боли крик:",
-        speaker: "Эдик", color: "c-edik",
-        text: "Какое к чёрту чудовище?! Ты просто жалкая трусиха, которая сама добивает единственного человека, который тебя любил!" },
-
-      { chap: 2, part: "Глава 2", loc: "Подъезд Алины — поздний вечер", theme: "rage", sfx: "🔑 ЗВОН БРЕЛОКА О ПОЛ",
-        narration: "Он швыряет брелок к её ногам и уходит навсегда. Алина падает на колени и воет в пустом подъезде." },
-
-      { chap: 2, part: "Глава 2", loc: "Финал 2-й главы — ночь", theme: "rain",
-        narration: "Эдик орёт в ночной ливень с разбитыми в кровь костяшками. Алина сидит на тёмном полу с мёртвыми глазами. Марк стоит у окна и холодно смотрит в дождь." },
-
-      {
-        type: "chapter_end", chap: 2, part: "ГЛАВА 2",
-        badge: "✓ ГЛАВА 2 ПРОЙДЕНА",
-        title: "КОНЕЦ 2-Й ГЛАВЫ",
-        sub: "Клыки под ливнем, разбитые в кровь костяшки и брошенный брелок. Все мосты сожжены.",
-        nextLabel: "Далее • Глава 3",
-        nextTitle: "ТОЧКА НЕВОЗВРАТА",
-        nextBtn: "К Главе 3 →",
-        theme: "rage"
-      },
+      { chap: 2, part: "Глава 2", loc: "Подъезд Алины — раннее утро", theme: "rage", fx: "shake", sfx: "💥 ДВЕРЬ С ПЕТЕЛЬ", narration: "Соня врывается на порог и со всей силы швыряет пластиковый тест Алине прямо в грудь.", speaker: "Соня", color: "c-sonya", text: "Довольна?! Я беременна и понятия не имею от кого — от Марка или от Коли! Ты сломала мне жизнь просто потому, что сама сгнила от зависти!" },
+      { chap: 2, part: "Глава 2", loc: "Подъезд Алины — раннее утро", theme: "rain", narration: "Соня убегает в слезах. Алина остаётся стоять в пустом подъезде, глядя на две полоски в дрожащих руках. Внутри неё что-то с глухим хрустом ломается." },
+      { chap: 2, part: "Глава 2", loc: "За гаражами — день", theme: "rain", narration: "Эдик находит разбитую Алину за старыми гаражами и спрашивает, какого чёрта она вчера убежала от его двери. Алина мгновенно включает язвительную стерву.", speaker: "Алина", color: "c-alina", text: "Не играй в спасателя, Эдик. Найди себе нормальную девочку и отвали от меня, пока я и тебя не угробила." },
+      { chap: 2, part: "Глава 2", loc: "За гаражами — день", theme: "rage", speaker: "Эдик", color: "c-edik", text: "Хватит нести чушь! Тебе плевать на всех, кого ты сводишь и ссоришь — ты просто до усрачки боишься подпустить хоть кого-то к себе!" },
+      { chap: 2, part: "Глава 2", loc: "За гаражами — день", theme: "rain", fx: "shake", sfx: "📱 ВХОДЯЩИЙ: МАРК", narration: "Он перехватывает её за руку — до слёз и признания остаётся секунда. Но экран телефона Алины вспыхивает именем «Марк». Алина бледнеет, вырывается и убегает — ещё не зная, что этим звонком Марк выжмет из неё всю правду под шантажом." },
+      { chap: 2, part: "Глава 2", loc: "Сквер — после обеда", theme: "rain", speaker: "Соня", color: "c-sonya", text: "Марк, ну накричи на меня! Пошли меня к чёрту, разбей что-нибудь, только не смотри на меня так, умоляю!" },
+      { chap: 2, part: "Глава 2", loc: "Сквер — после обеда", theme: "rain", speaker: "Марк", color: "c-mark", text: "Успокойся, Сонь. Истерики тебе не идут." },
+      { chap: 2, part: "Глава 2", loc: "Сквер — после обеда", theme: "rain", narration: "Он разворачивается и ровным, пугающе спокойным шагом уходит по аллее, оставляя её в ледяном оцепенении." },
+      { chap: 2, part: "Глава 2", loc: "Заброшенный двор — сумерки, ливень", theme: "vampire", narration: "Под проливным дождём Соня догоняет Колю и хватает его за мокрый рукав.", speaker: "Соня", color: "c-sonya", text: "Коля, стой! Я беременна! По срокам… это может быть твой ребёнок!" },
+      { chap: 2, part: "Глава 2", loc: "Заброшенный двор — сумерки", theme: "vampire", fx: "vampire", sfx: "🩸 ХИЩНОЕ ШИПЕНИЕ", narration: "Коля цепенеет от чистого животного ужаса. В ту же секунду из чёрной тени вышагивает Соня Красная. Её глаза полыхают багровым огнём, сверкают клыки. Звериное шипение разрывает тишину — перепуганная насмерть Соня с визгом убегает в темноту." },
+      { chap: 2, part: "Глава 2", loc: "Заброшенный двор — сумерки", theme: "vampire", fx: "shake", sfx: "💥 ТРЕСК БЕТОНА", narration: "Соня Красная хватает брата за горло и впечатывает его в бетонную стену до трещин. Впервые сквозь ярость по её щекам текут слёзы.", speaker: "Соня Красная", color: "c-red", text: "Пять веков я терпела унижения ради нашей тайны! А ты предал меня ради ОДНОЙ НОЧИ со смертной?!" },
+      { chap: 2, part: "Глава 2", loc: "Заброшенный двор — сумерки", theme: "vampire", speaker: "Коля", color: "c-kolya", text: "Я сломался! Я пятьсот лет не могу даже прикоснуться к тебе на людях! Я сходил с ума!" },
+      { chap: 2, part: "Глава 2", loc: "Заброшенный двор — сумерки", theme: "vampire", speaker: "Соня Красная", color: "c-red", text: "Ты подписал нам обоим приговор." },
+      { chap: 2, part: "Глава 2", loc: "Заброшенный двор — сумерки", theme: "vampire", narration: "Она растворяется во тьме, оставляя брата одного под дождём." },
+      { chap: 2, part: "Глава 2", loc: "Подъезд Алины — поздний вечер", theme: "rain", narration: "Эдик часами ждёт промокшую Алину у её двери с тем самым брелоком. Увидев её, он больше не прячется за шутками — берёт её лицо в ладони.", speaker: "Эдик", color: "c-edik", text: "Хватит бегать, Алин. Я давно тебя люблю. Слышишь? По-настоящему." },
+      { chap: 2, part: "Глава 2", loc: "Подъезд Алины — поздний вечер", theme: "rain", narration: "Вся её броня рассыпается в пыль. Алина вжимается ему в грудь и навзрыд рыдает, признаваясь, что сходит по нему с ума…" },
+      { chap: 2, part: "Глава 2", loc: "Подъезд Алины — 3 секунды спустя", theme: "rage", fx: "shake", sfx: "💥 СРЫВ", narration: "…но через три секунды её накрывает чёрная волна вины за Соню. В панике Алина со всей силы отталкивает Эдика и орёт на весь подъезд:", speaker: "Алина", color: "c-alina", text: "Отвали от меня! Я чудовище, я специально сломала жизнь лучшей подруге! А с тобой я просто играла от скуки! Слышишь?! Я тебя ненавижу!" },
+      { chap: 2, part: "Глава 2", loc: "Подъезд Алины — поздний вечер", theme: "rage", fx: "shake", narration: "Терпение Эдика рвётся с мясом. Он срывается на страшный, полный боли крик:", speaker: "Эдик", color: "c-edik", text: "Какое к чёрту чудовище?! Ты просто жалкая трусиха, которая сама добивает единственного человека, который тебя любил!" },
+      { chap: 2, part: "Глава 2", loc: "Подъезд Алины — поздний вечер", theme: "rage", sfx: "🔑 ЗВОН БРЕЛОКА О ПОЛ", narration: "Он швыряет брелок к её ногам и уходит навсегда. Алина падает на колени и воет в пустом подъезде." },
+      { chap: 2, part: "Глава 2", loc: "Финал 2-й главы — ночь", theme: "rain", narration: "Эдик орёт в ночной ливень с разбитыми в кровь костяшками. Алина сидит на тёмном полу с мёртвыми глазами. Марк стоит у окна и холодно смотрит в дождь." },
+      { type: "chapter_end", chap: 2, part: "ГЛАВА 2", badge: "✓ ГЛАВА 2 ПРОЙДЕНА", title: "КОНЕЦ 2-Й ГЛАВЫ", sub: "Клыки под ливнем, разбитые в кровь костяшки и брошенный брелок. Все мосты сожжены.", nextLabel: "Далее • Глава 3", nextTitle: "ТОЧКА НЕВОЗВРАТА", nextBtn: "К Главе 3 →", theme: "rage" },
 
       // ================= ГЛАВА 3 =================
       { type: "chapter", chap: 3, part: "ГЛАВА 3", title: "ТОЧКА НЕВОЗВРАТА", sub: "Гроза в парке, жестокая месть Марка и советский металлолом.", theme: "dawn" },
-
-      { chap: 3, part: "Глава 3", loc: "Пустой сквер — пасмурный день", theme: "rain",
-        narration: "Алина и Эдик сталкиваются на аллее. Эдик проходит мимо с каменным лицом, будто она — призрак или фонарный столб. Алина взрывается на весь парк:",
-        speaker: "Алина", color: "c-alina",
-        text: "Эдик, стой! У меня крыша едет! Марк звонил мне ещё за гаражами, дышал в трубку как поехавший маньяк, всё катится в ад — а ты даже не пытаешься меня остановить?!" },
-
-      { chap: 3, part: "Глава 3", loc: "Пустой сквер — пасмурный день", theme: "rage",
-        speaker: "Эдик", color: "c-edik",
-        text: "Я тебе не психотерапевт и не половая тряпка, Алина! Превратила свою жизнь в цирк — вот сама в нём и выступай. Прощай." },
-
-      { chap: 3, part: "Глава 3", loc: "Пустой сквер — пасмурный день", theme: "rain", fx: "flash", sfx: "⚡ ГРОМ",
-        narration: "Нелепо вовремя гремит гром. Эдик уходит в туман. Алина в ярости пинает лавку, отбивает ногу и с воем оседает на мокрый асфальт." },
-
-      { chap: 3, part: "Глава 3", loc: "Квартира Марка — поздний вечер", theme: "rage",
-        narration: "Соня вламывается к Марку — бледная, с дёргающимся глазом, потому что ей в каждой тени чудятся алые вампирские глаза. Она цепляется за Марка как за последнюю опору нормального мира.",
-        speaker: "Соня", color: "c-sonya",
-        text: "Марк, пожалуйста, хватит меня пытать молчанием… я люблю только тебя!" },
-
-      { chap: 3, part: "Глава 3", loc: "Квартира Марка — поздний вечер", theme: "rage", fx: "shake", sfx: "💥 ВАЗА ВДРЕБЕЗГИ",
-        narration: "У Марка срывает резьбу. Он впечатывает её в стену и отвечает жёстко, зло, как зверь. Одежда летит на пол, со стола со звоном сносится ваза — они падают на кровать. В его движениях только ярость и желание выжечь чужие следы, а Соня рыдает, веря, что он простил её." },
-
-      { chap: 3, part: "Глава 3", loc: "Квартира Марка — полчаса спустя", theme: "rage",
-        narration: "В темноте Соня робко пытается признаться в главном. Марк резко скидывает её руку, молча натягивает штаны и рявкает так, что дребезжат стёкла:",
-        speaker: "Марк", color: "c-mark",
-        text: "Собирай шмотки и проваливай! Думала, я тебя простил?! Я просто хотел проверить, как быстро ты снова раздвинешь ноги, чтобы замять свою грязь. Нас больше нет!" },
-
-      { chap: 3, part: "Глава 3", loc: "Квартира Марка — ночь", theme: "rage", fx: "shake",
-        narration: "Он вышвыривает её вещи в коридор и захлопывает дверь спальни под её истошный вой." },
-
-      { chap: 3, part: "Глава 3", loc: "Старый заброшенный завод — перед рассветом", theme: "dawn", fx: "vampire",
-        narration: "Изголодавшаяся Соня Красная с бешеными глазами швыряет в горящую бочку 500 лет их с Колей прошлого: старинные портреты, фальшивые паспорта, кинжалы и склянки. Она сжигает все улики, чтобы их клан не вышел на брата." },
-
-      { chap: 3, part: "Глава 3", loc: "Старый заброшенный завод — 2 минуты до рассвета", theme: "dawn", fx: "shake", sfx: "🏗️ ОБВАЛ БАЛКИ!",
-        narration: "Она делает шаг к подвалу — и сверху с чудовищным скрежетом обрывается ржавая многотонная балка, намертво прибивая ей ноги к бетону! Сил нет. Позвать Колю она отказывается из принципа." },
-
-      { chap: 3, part: "Глава 3", loc: "Старый заброшенный завод — рассвет", theme: "dawn",
-        narration: "Первый солнечный луч медленно ползёт по бетону прямо к её лицу. Сквозь кровавую слезу Соня Красная вдруг истерически усмехается:",
-        speaker: "Соня Красная", color: "c-red",
-        text: "Пятьсот лет войн, инквизиции и бегства… и меня прибило советским металлоломом. Наконец-то тишина…" },
-
-      { chap: 3, part: "Глава 3", loc: "Старый заброшенный завод — рассвет", theme: "dawn", fx: "flash", sfx: "☀️ ВСПЫШКА РАССВЕТА",
-        narration: "Солнце касается её кожи — БАХ! Ослепительная вспышка выбивает остатки стёкол, по цеху разлетается облако тёмно-багрового пепла, а по бетону со звоном катится старинное серебряное кольцо. Соня Красная ушла навсегда." },
-
-      { chap: 3, part: "Глава 3", loc: "Финал 3-й главы — утро", theme: "rage", fx: "shake", sfx: "📱 ТЕЛЕФОН В ЩЕПКИ",
-        narration: "Соня бредёт по улице, сжимая живот. Алина строчит Эдику «Прости, я люблю тебя», в бешенстве стирает и швыряет телефон об стену так, что отлетает штукатурка. Эдик в темноте пробивает кулаком дыру в гипсокартоне." },
-
-      { chap: 3, part: "Глава 3", loc: "Финал 3-й главы — кухня Марка", theme: "rage", fx: "shake", sfx: "🍽️ ПОСУДА НА ПОЛ",
-        narration: "Марк одним движением сметает всю посуду со стола, встаёт босиком прямо на острые осколки, даже не морщась, и шепчет с лицом маньяка:",
-        speaker: "Марк", color: "c-mark",
-        text: "Это было только начало." },
-
-      { chap: 3, part: "Глава 3", loc: "Финал 3-й главы — другой конец города", theme: "vampire", fx: "vampire",
-        narration: "Посреди пустой улицы Коля резко сгибается, сплёвывая кровь — он почувствовал, как сестра рассыпалась в прах. Его глаза вспыхивают как две красные фары. Нечеловеческим прыжком он взлетает на крышу и несётся к заводу…" },
-
-      {
-        type: "chapter_end", chap: 3, part: "ГЛАВА 3",
-        badge: "✓ ГЛАВА 3 ПРОЙДЕНА",
-        title: "КОНЕЦ 3-Й ГЛАВЫ",
-        sub: "Соня Красная сгорела в багровый пепел. Телефон Алины разбит. Марк вышел на тропу войны. Коля бежит на завод.",
-        nextLabel: "Далее • Глава 4",
-        nextTitle: "ПЕПЕЛ, КРОВЬ И ПОЛНОЕ БЕЗУМИЕ",
-        nextBtn: "К Главе 4 →",
-        theme: "dawn"
-      },
+      { chap: 3, part: "Глава 3", loc: "Пустой сквер — пасмурный день", theme: "rain", narration: "Алина и Эдик сталкиваются на аллее. Эдик проходит мимо с каменным лицом, будто она — фонарный столб. Алина взрывается на весь парк:", speaker: "Алина", color: "c-alina", text: "Эдик, стой! У меня крыша едет! Марк звонил мне ещё за гаражами, дышал в трубку как поехавший маньяк, всё катится в ад — а ты даже не пытаешься меня остановить?!" },
+      { chap: 3, part: "Глава 3", loc: "Пустой сквер — пасмурный день", theme: "rage", speaker: "Эдик", color: "c-edik", text: "Я тебе не психотерапевт и не половая тряпка, Алина! Превратила свою жизнь в цирк — вот сама в нём и выступай. Прощай." },
+      { chap: 3, part: "Глава 3", loc: "Пустой сквер — пасмурный день", theme: "rain", fx: "flash", sfx: "⚡ ГРОМ", narration: "Нелепо вовремя гремит гром. Эдик уходит в туман. Алина в ярости пинает лавку, отбивает ногу и с воем оседает на мокрый асфальт." },
+      { chap: 3, part: "Глава 3", loc: "Квартира Марка — поздний вечер", theme: "rage", narration: "Соня вламывается к Марку — бледная, с дёргающимся глазом, пытаясь замять всю эту дичь и вернуть его. Она цепляется за Марка как за последний шанс.", speaker: "Соня", color: "c-sonya", text: "Марк, пожалуйста, хватит меня пытать молчанием… я люблю только тебя!" },
+      { chap: 3, part: "Глава 3", loc: "Квартира Марка — поздний вечер", theme: "rage", fx: "shake", sfx: "💥 ВАЗА ВДРЕБЕЗГИ", narration: "У Марка срывает резьбу. Он впечатывает её в стену и отвечает жёстко, зло, как зверь. Одежда летит на пол, со стола сносится ваза — они падают на кровать. В его движениях только ярость и желание выжечь чужие следы, а Соня рыдает, веря, что он простил её." },
+      { chap: 3, part: "Глава 3", loc: "Квартира Марка — полчаса спустя", theme: "rage", narration: "В темноте Соня робко пытается признаться в главном. Марк резко скидывает её руку, молча натягивает штаны и рявкает так, что дребезжат стёкла:", speaker: "Марк", color: "c-mark", text: "Собирай шмотки и проваливай! Думала, я тебя простил?! Я просто хотел проверить, как быстро ты снова раздвинешь ноги, чтобы замять свою грязь. Нас больше нет!" },
+      { chap: 3, part: "Глава 3", loc: "Квартира Марка — ночь", theme: "rage", fx: "shake", narration: "Он вышвыривает её вещи в коридор и захлопывает дверь спальни под её истошный вой." },
+      { chap: 3, part: "Глава 3", loc: "Старый заброшенный завод — перед рассветом", theme: "dawn", fx: "vampire", narration: "Изголодавшаяся Соня Красная с бешеными глазами швыряет в горящую бочку 500 лет их с Колей прошлого: портреты, паспорта и склянки, заметая следы, чтобы их не нашли." },
+      { chap: 3, part: "Глава 3", loc: "Старый заброшенный завод — 2 минуты до рассвета", theme: "dawn", fx: "shake", sfx: "🏗️ ОБВАЛ БАЛКИ!", narration: "Она делает шаг к подвалу — и сверху с чудовищным скрежетом обрывается ржавая многотонная балка, намертво прибивая ей ноги к бетону! Сил нет. Позвать Колю она отказывается из принципа." },
+      { chap: 3, part: "Глава 3", loc: "Старый заброшенный завод — рассвет", theme: "dawn", narration: "Первый солнечный луч ползёт по бетону к её лицу. Сквозь слезу Соня Красная вдруг истерически усмехается:", speaker: "Соня Красная", color: "c-red", text: "Пятьсот лет войн, инквизиции и бегства… и меня прибило советским металлоломом. Наконец-то тишина…" },
+      { chap: 3, part: "Глава 3", loc: "Старый заброшенный завод — рассвет", theme: "dawn", fx: "flash", sfx: "☀️ ВСПЫШКА РАССВЕТА", narration: "Солнце касается её кожи — БАХ! Ослепительная вспышка выбивает остатки стёкол, по цеху разлетается облако пепла. Соня Красная ушла навсегда." },
+      { chap: 3, part: "Глава 3", loc: "Финал 3-й главы — утро", theme: "rage", fx: "shake", sfx: "📱 ТЕЛЕФОН В ЩЕПКИ", narration: "Соня бредёт по улице, сжимая живот. Алина строчит Эдику «Прости, я люблю тебя», стирает и швыряет телефон об стену. Эдик в темноте пробивает кулаком дыру в гипсокартоне." },
+      { chap: 3, part: "Глава 3", loc: "Финал 3-й главы — кухня Марка", theme: "rage", fx: "shake", sfx: "🍽️ ПОСУДА НА ПОЛ", narration: "Марк одним движением сметает всю посуду со стола, встаёт босиком прямо на острые осколки, даже не морщась, и шепчет с лицом маньяка:", speaker: "Марк", color: "c-mark", text: "Это было только начало." },
+      { chap: 3, part: "Глава 3", loc: "Финал 3-й главы — другой конец города", theme: "vampire", fx: "vampire", narration: "Посреди пустой улицы Коля резко сгибается от боли — он почувствовал гибель сестры. Его глаза вспыхивают алым, и он несётся к заводу…" },
+      { type: "chapter_end", chap: 3, part: "ГЛАВА 3", badge: "✓ ГЛАВА 3 ПРОЙДЕНА", title: "КОНЕЦ 3-Й ГЛАВЫ", sub: "Соня Красная погибла. Телефон Алины разбит. Марк вышел на тропу войны. Коля бежит на завод.", nextLabel: "Далее • Глава 4", nextTitle: "ПЕПЕЛ, СЛЁЗЫ И ПОЛНОЕ БЕЗУМИЕ", nextBtn: "К Главе 4 →", theme: "dawn" },
 
       // ================= ГЛАВА 4 =================
-      { type: "chapter", chap: 4, part: "ГЛАВА 4", title: "ПЕПЕЛ, КРОВЬ И ПОЛНОЕ БЕЗУМИЕ", sub: "Подземка, семь тестов, поехавший Марк и дикий разнос у Эдика.", theme: "passion" },
-
-      { chap: 4, part: "Глава 4", loc: "Старый заброшенный завод — утро", theme: "vampire", fx: "shake", sfx: "🚪 ДВЕРЬ С ПЕТЕЛЬ",
-        narration: "Коля выбивает железную дверь с петель, влетает в цех и тормозит прямо в куче тёмно-багрового пепла. Опоздал на пару минут. Он всё понимает: всё прошлое сожжено дотла." },
-
-      { chap: 4, part: "Глава 4", loc: "Старый заброшенный завод — утро", theme: "vampire", fx: "shake", sfx: "🐺 НЕЧЕЛОВЕЧЕСКИЙ ВОЙ",
-        narration: "Коля задирает голову и выдаёт такой вой, что с потолка сыплется бетон. Одним ударом он проламывает ржавый люк в полу и прыгает в тёмный коллектор — буквально залегает на дно, обрывая все связи с миром смертных." },
-
-      { chap: 4, part: "Глава 4", loc: "Квартира Сони — три часа ночи", theme: "rain",
-        narration: "Ванная. Соня сидит на полу как конспиролог: вокруг разложено СЕМЬ положительных тестов, а на стене скотчем приклеен календарь, весь исчерченный красным маркером." },
-
-      { chap: 4, part: "Глава 4", loc: "Квартира Сони — три часа ночи", theme: "rain",
-        narration: "Почти пять недель. В голове прокручивается та вечеринка: балкон, а потом пьяная ночь в пустой комнате с Колей до рассвета и примирение с Марком через два дня. Сроки сходятся в ноль. Она набирает Колю — «Абонент не обслуживается»." },
-
-      { chap: 4, part: "Глава 4", loc: "Квартира Сони — три часа ночи", theme: "vampire",
-        narration: "В памяти снова вспыхивают алые глаза и клыки из двора. Соня в ужасе пялится на свой живот в зеркале:",
-        speaker: "Соня", color: "c-sonya",
-        text: "Господи, да не может там быть маленький вампир… это просто гормоны… это просто гормоны!.." },
-
-      { chap: 4, part: "Глава 4", loc: "Подъезд Алины — сумерки", theme: "rage", fx: "shake", sfx: "💥 УДАР О ПОЧТОВЫЕ ЯЩИКИ",
-        narration: "Из-за мусоропровода прямо на Алину вылетает Марк с красными от бессонницы глазами и абсолютно поехавшей улыбкой. Впечатывает её в ящики, напоминая про звонок за гаражами, когда шантажом выбил из неё правду о вечеринке и адрес Коли." },
-
-      { chap: 4, part: "Глава 4", loc: "Подъезд Алины — сумерки", theme: "rage",
-        speaker: "Марк", color: "c-mark",
-        text: "Я сегодня выломал дверь в его хату! Там голые стены, вековая пыль и ни следа, будто этот чёрт в матрице растворился! Ты его слила?!" },
-
-      { chap: 4, part: "Глава 4", loc: "Подъезд Алины — сумерки", theme: "rage",
-        speaker: "Алина", color: "c-alina",
-        text: "Да я телефон об стену разнесла, псих! Откуда я знаю, куда он провалился?!" },
-
-      { chap: 4, part: "Глава 4", loc: "Подъезд Алины — сумерки", theme: "rage", fx: "shake",
-        narration: "Марк истерически хохочет и вбивает кулак в металл в миллиметре от её уха:",
-        speaker: "Марк", color: "c-mark",
-        text: "Значит, крыса свалила сама. Плевать — из-под земли выкопаю, хоть полгорода сожгу. А с тобой мы ещё не закончили." },
-
-      { chap: 4, part: "Глава 4", loc: "Лестница у квартиры Эдика — поздний вечер", theme: "rain", fx: "shake", sfx: "✊ ГРОХОТ В ДВЕРЬ",
-        narration: "Под ливнем Алина прилетает к Эдику — мокрая, с потёкшей тушью как у енота, сжимая брелок как кастет. Она колотит в дверь обеими руками, пока за стенкой не начинает орать сосед. Дверь распахивается — на пороге злой, невыспавшийся Эдик." },
-
-      { chap: 4, part: "Глава 4", loc: "Прихожая Эдика — поздний вечер", theme: "passion",
-        narration: "Алина просто вталкивает его внутрь и орёт на одном дыхании, тыча брелоком ему в грудь:",
-        speaker: "Алина", color: "c-alina",
-        text: "Да, я конченая! Да, я трусиха! Марк слетел с катушек и чуть не прибил меня в подъезде, Коля испарился как призрак, я разбила телефон — и единственный придурок, о котором я думаю 24 на 7, это ТЫ! Ненавижу тебя за то, что так по тебе с ума схожу! Хочешь — спускай меня с лестницы прямо сейчас!" },
-
-      { chap: 4, part: "Глава 4", loc: "Прихожая Эдика — ночь", theme: "passion", fx: "shake", sfx: "💥 ВЕШАЛКА ЛЕТИТ НА ПОЛ",
-        narration: "У Эдика окончательно срывает крышу.",
-        speaker: "Эдик", color: "c-edik",
-        text: "Заткнись уже ради бога!" },
-
-      { chap: 4, part: "Глава 4", loc: "Квартира Эдика — ночь", theme: "passion", fx: "shake", sfx: "💡 ТОРШЕР ВДРЕБЕЗГИ",
-        narration: "Он хватает её за мокрую куртку, с ноги захлопывает дверь — вешалка с пальто с грохотом падает на пол. Никакой ванили: они впиваются друг в друга в диком, озверевшем поцелуе, будто хотят сожрать друг друга живьём. По дороге в спальню сбивают торшер." },
-
-      { chap: 4, part: "Глава 4", loc: "Спальня Эдика — ночь", theme: "passion",
-        narration: "Мокрая одежда летит во все стороны прямо на ходу. Они продолжают ругаться между жадными, задыхающимися поцелуями:",
-        speaker: "Эдик", color: "c-edik",
-        text: "Ты больная на всю голову!" },
-
-      { chap: 4, part: "Глава 4", loc: "Спальня Эдика — ночь", theme: "passion",
-        speaker: "Алина", color: "c-alina",
-        text: "Сам псих! Только не отпускай!" },
-
-      { chap: 4, part: "Глава 4", loc: "Спальня Эдика — ночь", theme: "passion", fx: "shake", sfx: "🔧 СОСЕД ДОЛБИТ ПО БАТАРЕЕ",
-        narration: "Они с размаху валятся на кровать так, что изголовье долбит в стену. За стеной тут же начинает яростно стучать по батарее сосед — но это только подливает масла в огонь. Спутанные волосы, царапины на его спине, смятые простыни, сбитое хриплое дыхание и чистая, животная, крышесносная страсть." },
-
-      { chap: 4, part: "Глава 4", loc: "Спальня Эдика — пик накала", theme: "passion", fx: "shake", sfx: "🔥 ОДНОВРЕМЕННЫЙ ВЗРЫВ",
-        narration: "Ритм становится бешеным, они держатся друг за друга как утопающие, глаза в глаза. И в одну сумасшедшую секунду их накрывает ОДНОВРЕМЕННО: Алина выгибается с хриплым криком ему в плечо, Эдик глухо рычит сквозь зубы, вжимая её в матрас. Обоих трясёт в один такт, пока сосед в отчаянии лупит по трубе чем-то железным." },
-
-      { chap: 4, part: "Глава 4", loc: "Разгромленная спальня — ночь", theme: "passion",
-        narration: "Они валятся на разгромленную кровать, задыхаясь, мокрые насквозь, смотрят на перевёрнутый торшер, сорванную вешалку — и обоих вдруг пробивает дикий, истерический, освобождающий смех сквозь слёзы." },
-
-      { chap: 4, part: "Глава 4", loc: "Разгромленная спальня — глубокая ночь", theme: "rain",
-        narration: "Под перекошенным одеялом Алина вываливает на Эдика весь этот дурдом: про маньяка Марка, исчезнувшего Колю и беременную Соню на грани психушки. Эдик секунду смотрит в потолок, хмыкает, целует её в растрёпанную макушку и натягивает джинсы:",
-        speaker: "Эдик", color: "c-edik",
-        text: "Короче, всё ясно. Спим два часа, а с утра едем спасать твою подругу, пока этот отбитый не сжёг весь район." },
-
-      { chap: 4, part: "Глава 4", loc: "Финал 4-й главы — 3:00 ночи, кухня Сони", theme: "vampire", fx: "vampire", sfx: "🥩 СЫРОЙ СТЕЙК",
-        narration: "Соня как лунатик открывает холодильник в полной темноте. Её взгляд падает на упаковку сырого мяса. На секунду её глаза пугающе блестят от дикого, нечеловеческого голода — она с визгом захлопывает дверцу и сползает по ней на пол." },
-
-      { chap: 4, part: "Глава 4", loc: "Финал 4-й главы — комната Марка", theme: "rage", sfx: "📍 СЛЕД НАЙДЕН",
-        narration: "Марк всю ночь не спит — обзванивает всех знакомых с окраины и пробивает, где в последний раз видели Колю. Наконец телефон пиликает: ему скидывают точку у заброшенной промзоны. Марк хватает куртку с ледяной ухмылкой:",
-        speaker: "Марк", color: "c-mark",
-        text: "Нашёл тебя, ублюдок. Никуда ты от меня не денешься…" },
-
-      { chap: 4, part: "Глава 4", loc: "Последний кадр — заброшенный подвал на окраине", theme: "subway", fx: "vampire", sfx: "🌑 НА САМОМ ДНЕ",
-        narration: "Среди сырости и кромешной тьмы в заброшенном подвале на бетоне сидит Коля, спрятавшийся от всего мира. В абсолютном мраке медленно вспыхивают два ледяных алых глаза…" },
-
-      {
-        type: "chapter_end", chap: 4, part: "ГЛАВА 4",
-        badge: "✓ ГЛАВА 4 ПРОЙДЕНА",
-        title: "КОНЕЦ 4-Й ГЛАВЫ",
-        sub: "Коля залёг на дно. Марк вычислил его убежище. Эдик и Алина собрались к Соне. Но никто не готов к тому, что случится дальше…",
-        nextLabel: "Далее • Глава 5",
-        nextTitle: "НАКАЗАНИЕ И «УДАЛИТЬ ТОЛЬКО У СЕБЯ»",
-        nextBtn: "К Главе 5 →",
-        theme: "passion"
-      },
+      { type: "chapter", chap: 4, part: "ГЛАВА 4", title: "ПЕПЕЛ, СЛЁЗЫ И ПОЛНОЕ БЕЗУМИЕ", sub: "Залечь на дно, семь тестов, поехавший Марк и дикий разнос у Эдика.", theme: "passion" },
+      { chap: 4, part: "Глава 4", loc: "Старый заброшенный завод — утро", theme: "vampire", fx: "shake", sfx: "🚪 ДВЕРЬ С ПЕТЕЛЬ", narration: "Коля выбивает железную дверь с петель, влетает в цех и тормозит в куче пепла. Опоздал на пару минут. Он всё понимает: всё прошлое сожжено дотла." },
+      { chap: 4, part: "Глава 4", loc: "Старый заброшенный завод — утро", theme: "vampire", fx: "shake", sfx: "🐺 НЕЧЕЛОВЕЧЕСКИЙ ВОЙ", narration: "Коля задирает голову и выдаёт такой вой, что с потолка сыплется бетон. Одним ударом он проламывает ржавый люк в полу и прыгает в тёмный коллектор — буквально залегает на дно, обрывая все связи с миром." },
+      { chap: 4, part: "Глава 4", loc: "Квартира Сони — три часа ночи", theme: "rain", narration: "Ванная. Соня сидит на полу как конспиролог: вокруг разложено СЕМЬ положительных тестов, а на стене скотчем приклеен календарь, весь исчерченный красным маркером." },
+      { chap: 4, part: "Глава 4", loc: "Квартира Сони — три часа ночи", theme: "rain", narration: "Почти пять недель. В голове прокручивается та вечеринка: балкон, пьяная ночь в пустой комнате с Колей и примирение с Марком через два дня. Сроки сходятся в ноль. Она набирает Колю — «Абонент не обслуживается»." },
+      { chap: 4, part: "Глава 4", loc: "Подъезд Алины — сумерки", theme: "rage", fx: "shake", sfx: "💥 УДАР О ПОЧТОВЫЕ ЯЩИКИ", narration: "Из-за мусоропровода прямо на Алину вылетает Марк с красными от бессонницы глазами. Впечатывает её в ящики, напоминая про звонок за гаражами, когда шантажом выбил из неё правду о вечеринке и адрес Коли." },
+      { chap: 4, part: "Глава 4", loc: "Подъезд Алины — сумерки", theme: "rage", speaker: "Марк", color: "c-mark", text: "Я сегодня выломал дверь в его хату! Там голые стены, вековая пыль и ни следа! Ты его слила?!" },
+      { chap: 4, part: "Глава 4", loc: "Подъезд Алины — сумерки", theme: "rage", speaker: "Алина", color: "c-alina", text: "Да я телефон об стену разнесла, псих! Откуда я знаю, куда он провалился?!" },
+      { chap: 4, part: "Глава 4", loc: "Подъезд Алины — сумерки", theme: "rage", fx: "shake", narration: "Марк истерически хохочет и вбивает кулак в металл в миллиметре от её уха:", speaker: "Марк", color: "c-mark", text: "Значит, крыса свалила сама. Плевать — из-под земли выкопаю. А с тобой мы ещё не закончили." },
+      { chap: 4, part: "Глава 4", loc: "Лестница у квартиры Эдика — поздний вечер", theme: "rain", fx: "shake", sfx: "✊ ГРОХОТ В ДВЕРЬ", narration: "Под ливнем Алина прилетает к Эдику — мокрая, с потёкшей тушью, сжимая брелок как кастет. Она колотит в дверь обеими руками, пока за стенкой не начинает орать сосед. Дверь распахивается — на пороге злой, невыспавшийся Эдик." },
+      { chap: 4, part: "Глава 4", loc: "Прихожая Эдика — поздний вечер", theme: "passion", narration: "Алина просто вталкивает его внутрь и орёт на одном дыхании, тыча брелоком ему в грудь:", speaker: "Алина", color: "c-alina", text: "Да, я конченая! Да, я трусиха! Марк слетел с катушек и чуть не прибил меня в подъезде, Коля испарился, я разбила телефон — и единственный придурок, о котором я думаю 24 на 7, это ТЫ! Ненавижу тебя за то, что так по тебе с ума схожу! Хочешь — спускай меня с лестницы!" },
+      { chap: 4, part: "Глава 4", loc: "Прихожая Эдика — ночь", theme: "passion", fx: "shake", sfx: "💥 ВЕШАЛКА ЛЕТИТ НА ПОЛ", narration: "У Эдика окончательно срывает крышу.", speaker: "Эдик", color: "c-edik", text: "Заткнись уже ради бога!" },
+      { chap: 4, part: "Глава 4", loc: "Квартира Эдика — ночь", theme: "passion", fx: "shake", sfx: "💡 ТОРШЕР ВДРЕБЕЗГИ", narration: "Он хватает её за мокрую куртку, с ноги захлопывает дверь — вешалка с грохотом падает на пол. Они впиваются друг в друга в диком, озверевшем поцелуе, будто хотят сожрать друг друга живьём. По дороге в спальню сбивают торшер." },
+      { chap: 4, part: "Глава 4", loc: "Спальня Эдика — ночь", theme: "passion", narration: "Мокрая одежда летит во все стороны. Они продолжают ругаться между жадными поцелуями:", speaker: "Эдик", color: "c-edik", text: "Ты больная на всю голову!" },
+      { chap: 4, part: "Глава 4", loc: "Спальня Эдика — ночь", theme: "passion", speaker: "Алина", color: "c-alina", text: "Сам псих! Только не отпускай!" },
+      { chap: 4, part: "Глава 4", loc: "Спальня Эдика — ночь", theme: "passion", fx: "shake", sfx: "🔧 СОСЕД ДОЛБИТ ПО БАТАРЕЕ", narration: "Они валятся на кровать так, что изголовье долбит в стену. За стеной яростно стучит по батарее сосед — но это только подливает масла в огонь. Спутанные волосы, царапины на его спине, смятые простыни и крышесносная страсть." },
+      { chap: 4, part: "Глава 4", loc: "Спальня Эдика — пик накала", theme: "passion", fx: "shake", sfx: "🔥 ОДНОВРЕМЕННЫЙ ВЗРЫВ", narration: "Ритм становится бешеным, они держатся друг за друга как утопающие. И в одну секунду их накрывает ОДНОВРЕМЕННО: Алина выгибается с хриплым криком ему в плечо, Эдик глухо рычит сквозь зубы, вжимая её в матрас. Обоих трясёт в один такт, пока сосед в отчаянии лупит по трубе." },
+      { chap: 4, part: "Глава 4", loc: "Разгромленная спальня — ночь", theme: "passion", narration: "Они валятся на кровать, задыхаясь, смотрят на перевёрнутый торшер, сорванную вешалку — и обоих вдруг пробивает дикий, истерический смех сквозь слёзы." },
+      { chap: 4, part: "Глава 4", loc: "Разгромленная спальня — глубокая ночь", theme: "rain", narration: "Под перекошенным одеялом Алина рассказывает Эдику про маньяка Марка, пропавшего Колю и Соню. Эдик целует её в макушку и натягивает джинсы:", speaker: "Эдик", color: "c-edik", text: "Короче, всё ясно. Спим два часа, а с утра едем к Соне, пока этот отбитый не сжёг весь район." },
+      { chap: 4, part: "Глава 4", loc: "Финал 4-й главы — 3:00 ночи, кухня Сони", theme: "rain", sfx: "💬 40 СТЁРТЫХ СООБЩЕНИЙ", narration: "Соня одна сидит в темноте на кухне с телефоном. Набирает Марку длинное сообщение, стирает, снова набирает, ревёт. Наконец она встаёт с пугающе решительным лицом, достаёт из ящика маленький пластиковый свёрток и прячет глубоко в карман куртки:", speaker: "Соня", color: "c-sonya", text: "Ну ничего, Марк… на крайний случай у меня есть план." },
+      { chap: 4, part: "Глава 4", loc: "Финал 4-й главы — комната Марка", theme: "rage", sfx: "📍 СЛЕД НАЙДЕН", narration: "Марк всю ночь обзванивает знакомых с окраины и пробивает, где в последний раз видели Колю. Телефон пиликает: ему скидывают точку у промзоны. Марк хватает куртку с ледяной ухмылкой:", speaker: "Марк", color: "c-mark", text: "Нашёл тебя, ублюдок. Никуда ты от меня не денешься…" },
+      { chap: 4, part: "Глава 4", loc: "Последний кадр — заброшенный подвал на окраине", theme: "subway", fx: "vampire", sfx: "🌑 НА САМОМ ДНЕ", narration: "Среди сырости и кромешной тьмы в подвале на бетоне сидит Коля, спрятавшийся от всего мира. В абсолютном мраке медленно вспыхивают два ледяных алых глаза…" },
+      { type: "chapter_end", chap: 4, part: "ГЛАВА 4", badge: "✓ ГЛАВА 4 ПРОЙДЕНА", title: "КОНЕЦ 4-Й ГЛАВЫ", sub: "Коля залёг на дно. Марк вычислил его подвал. Соня спрятала в карман секретный план. Но никто не готов к тому, что случится утром…", nextLabel: "Далее • Глава 5", nextTitle: "НАКАЗАНИЕ И «УДАЛИТЬ ТОЛЬКО У СЕБЯ»", nextBtn: "К Главе 5 →", theme: "passion" },
 
       // ================= ГЛАВА 5 =================
-      { type: "chapter", chap: 5, part: "ГЛАВА 5", title: "НАКАЗАНИЕ И «УДАЛИТЬ ТОЛЬКО У СЕБЯ»", sub: "Слив в общий чат, правда о чужой крови и самый неожиданный поворот всей истории.", theme: "passion" },
-
-      { chap: 5, part: "Глава 5", loc: "Квартира Эдика — утро", theme: "rain",
-        narration: "Алина и Эдик просыпаются в разгромленной после ночи спальне — растрёпанные, сонные, в обнимку среди смятых простыней. У Эдика на шее красуется фиолетовый засос, Алина натягивает его толстовку. Оба ещё посмеиваются над вчерашним соседом с батареей…" },
-
-      { chap: 5, part: "Глава 5", loc: "Квартира Эдика — утро", theme: "rage", fx: "shake", sfx: "🎙️ ГОЛОСОВОЕ • 01:14",
-        narration: "…пока Эдик не берёт телефон с пола и не открывает общий чат компании в ТГ. В 02:17 ночи телефон на кровати сам зажал запись и кинул в чат голосовое на минуту четырнадцать — с грохотом торшера, долбёжом соседа по батарее, их матами и одновременным финалом. Уже 12 просмотров и куча реакций 🤡🔥💀." },
-
-      { chap: 5, part: "Глава 5", loc: "Общий чат компании — сообщение", theme: "rage",
-        speaker: "Знакомый из чата", color: "c-other",
-        text: "Бля, Эдик, ну хоть предупреждай, я это при маме на кухне включил…" },
-
-      { chap: 5, part: "Глава 5", loc: "Квартира Эдика — утро", theme: "rage", fx: "shake", sfx: "💀 УДАЛИТЬ ТОЛЬКО У СЕБЯ",
-        narration: "Алина краснеет до ушей и начинает лупить его подушкой. Эдик трясущимися пальцами жмёт «Удалить» — и в панике тыкает «Удалить только у себя». Алина зависает с мёртвыми глазами:",
-        speaker: "Алина", color: "c-alina",
-        text: "Ты гений, Эдик. Теперь оно там навечно, а ты его даже не видишь." },
-
-      { chap: 5, part: "Глава 5", loc: "Квартира Сони — день", theme: "rain",
-        narration: "Отбившись по дороге во дворе от ржущих знакомых («Эдик, торшер-то выжил?»), они приходят к Соне. Та открывает дверь бледная, трясущаяся и молча суёт им в руки свежий бланк анализов из клиники.",
-        speaker: "Соня", color: "c-sonya",
-        text: "Я не беременна." },
-
-      { chap: 5, part: "Глава 5", loc: "Квартира Сони — день", theme: "vampire", sfx: "🧪 АНОМАЛИЯ КРОВИ",
-        narration: "Алина и Эдик в ступоре: «В смысле? А семь тестов?!»",
-        speaker: "Соня", color: "c-sonya",
-        text: "Врач сам в шоке — сказал, тесты заглючили из-за какой-то дикой херни. У меня в анализах буквально чужая кровь, организм меняется после той ночи с Колей… Поэтому меня ночью так рвало к сырому мясу." },
-
-      { chap: 5, part: "Глава 5", loc: "Квартира Сони — день", theme: "rain",
-        narration: "Эдик хмурится и спрашивает, где Марк. Соня качает головой — Марк с утра не берёт трубку, только бросил короткое «Я нашёл этого ублюдка» и исчез." },
-
-      { chap: 5, part: "Глава 5", loc: "Заброшенный подвал на окраине — сумерки", theme: "subway",
-        narration: "В тёмном сыром подвале сидит Коля. В кармане вибрирует старый телефон — он случайно врубает в общем чате голосовое Эдика на три секунды, брезгливо кривится («Блять, ну и дебилы») и швыряет телефон на бетонный блок." },
-
-      { chap: 5, part: "Глава 5", loc: "Заброшенный подвал — сумерки", theme: "vampire", fx: "shake", sfx: "🔦 СКРИП ЖЕЛЕЗНОЙ ДВЕРИ",
-        narration: "Сверху со скрежетом распахивается дверь. По ступенькам спускается Марк — злой, с фонариком. Коля мгновенно подскакивает на ноги: в темноте вспыхивают его алые глаза, сверкают клыки. Но Марк даже не отшатывается — подходит вплотную прямо к клыкам:",
-        speaker: "Марк", color: "c-mark",
-        text: "Ну давай, кусай, тварь! Или только с девчонками по балконам сосаться смелый?!" },
-
-      { chap: 5, part: "Глава 5", loc: "Заброшенный подвал — срыв масок", theme: "rage", fx: "shake", sfx: "💥 УДАР О СТЕНУ",
-        narration: "Они сталкиваются грудь в грудь. Коля рычит, чтобы Марк валил, пока жив — но Марк хватает его за воротник куртки и со всей злости впечатывает в бетонную стену. 500-летний вампир мог бы сломать его одним пальцем, но почему-то замирает и не отталкивает.",
-        speaker: "Коля", color: "c-kolya",
-        text: "Ты чё, реально ради Сони сюда припёрся?! Она тебе даже не нужна была!" },
-
-      { chap: 5, part: "Глава 5", loc: "Заброшенный подвал — признание", theme: "passion", fx: "flash", sfx: "⚡ ТОЧКА КИПЕНИЯ",
-        narration: "Марк дышит ему прямо в губы, его трясёт от копившейся ревности и злости:",
-        speaker: "Марк", color: "c-mark",
-        text: "Какая нахуй Соня, придурок?! Ты правда думаешь, я две недели с ума сходил из-за неё?! Я сходил с ума, потому что ты полез к НЕЙ, а не ко МНЕ!!" },
-
-      { chap: 5, part: "Глава 5", loc: "Заброшенный подвал — тишина", theme: "passion",
-        narration: "Алый свет в глазах Коли гаснет — остаётся только ошарашенный, голодный, тёмный взгляд. Все вечные косые взгляды в компании, вся скрытая ревность наконец срывают крышу.",
-        speaker: "Коля", color: "c-kolya",
-        text: "Ты совсем ебанутый, Марк…" },
-
-      { chap: 5, part: "Глава 5", loc: "Заброшенный подвал — сумерки", theme: "passion", fx: "shake",
-        narration: "И вместо того чтобы оттолкнуть, Коля сам тянется вперёд. Они впиваются друг в друга в жёстком, злом, до крови кусающем поцелуе прямо у сырой бетонной стены." },
-
-      { chap: 5, part: "Глава 5", loc: "Квартира Марка — ночь", theme: "passion", fx: "shake", sfx: "🚪 ДВЕРЬ НАРАСПАШКУ",
-        narration: "Спустя полчаса они вваливаются в квартиру Марка, на ходу срывая друг с друга куртки и футболки и сшибая плечом выключатель в тёмной прихожей. В спальне Марк резко толкает Колю на кровать и нависает сверху, жёстко прижимая его запястья к подушке над головой." },
-
-      { chap: 5, part: "Глава 5", loc: "Спальня Марка — ночь", theme: "passion",
-        narration: "Коля с лёгкостью мог бы вырваться, но даже не пытается — его зрачки расширены, в груди горит вина и дикое желание; он сам отдаёт Марку полный контроль. Марк скользит горячими губами по его холодной шее, прикусывая кожу, и хрипло шепчет прямо в ухо:",
-        speaker: "Марк", color: "c-mark",
-        text: "Ты виноват, Коля. За тот балкон. За ту ночь с Соней. За то, что свалил в свой грёбаный подвал и оставил меня беситься. И сейчас я накажу тебя за каждую секунду…" },
-
-      { chap: 5, part: "Глава 5", loc: "Спальня Марка — ночь", theme: "passion", fx: "shake", sfx: "🔥 НАКАЗАНИЕ",
-        narration: "Коля глухо стонет, запрокидывая голову, его пальцы судорожно впиваются в простыни и плечи Марка. В полумраке спальни начинается жёсткая, ревнивая, обжигающая близость: никаких нежностей — Марк властно задаёт резкий, быстрый ритм, не давая Коле перехватить инициативу, выбивая из обычно ледяного вампира хриплые выдохи, дрожь и прерывистое имя Марка с губ." },
-
-      { chap: 5, part: "Глава 5", loc: "Спальня Марка — глубокая ночь", theme: "passion",
-        narration: "Вся копившаяся неделями ярость сгорает в диком, сносящем голову взаимном наслаждении, пока оба не рушатся на смятые простыни, тяжело дыша. Позже, в темноте, Марк проводит пальцем по ключице Коли и тихо, с собственнической угрозой бросает:",
-        speaker: "Марк", color: "c-mark",
-        text: "Ещё раз попробуешь сбежать от меня — я тебя сам на солнце вытащу." },
-
-      { chap: 5, part: "Глава 5", loc: "Спальня Марка — глубокая ночь", theme: "passion",
-        narration: "Коля впервые за пять веков криво, по-настоящему улыбается в темноте и притягивает Марка ближе." },
-
-      { chap: 5, part: "Глава 5", loc: "Квартира Марка — следующее утро", theme: "rain",
-        narration: "Утром Эдик, Алина и Соня приходят к Марку проверить, жив ли он вообще. Входная дверь не заперта — ночью парням было явно не до замка. Троица заходит в коридор, толкает дверь спальни — и намертво замирает на пороге в абсолютном, каменном шоке." },
-
-      { chap: 5, part: "Глава 5", loc: "Спальня Марка — утро", theme: "passion", fx: "flash", sfx: "👀 ПАЛЕВО ВЕКА",
-        narration: "Посреди развороченной кровати, в обнимку под одним одеялом, голые по пояс и в засосах, лежат МАРК и КОЛЯ. Соня открывает рот и не может вымолвить ни звука. Алина давится воздухом. У Эдика бровь улетает на лоб." },
-
-      { chap: 5, part: "Глава 5", loc: "Спальня Марка — утро", theme: "passion",
-        narration: "Коля лениво приоткрывает один глаз, смотрит на ошарашенную троицу в дверях, потом на спящего рядом Марка — и абсолютно невозмутимо бросает:",
-        speaker: "Коля", color: "c-kolya",
-        text: "Дверь закройте, дует." },
-
-      { chap: 5, part: "Глава 5", loc: "Финал 5-й главы — общий чат", theme: "vampire", fx: "shake", sfx: "📱 СЛИВ ОТ АНОНИМА",
-        narration: "И ровно в эту секунду у всех пятерых в комнате одновременно пиликают телефоны. В общий чат с левого анонимного аккаунта прилетает тёмное видео, снятое вчера в подвале: в кадре чётко видны алые глаза и клыки Коли — за секунду до того, как Марк впечатывает его в стену и целует.",
-        speaker: "Аноним в общем чате", color: "c-other",
-        text: "Сладкая парочка. Теперь вся тусовка знает, кто ты на самом деле, Коля — и кто тут с кем. Вечером жду всех на крыше, или это видео улетит дальше." },
-
-     {
-        type: "chapter_end", chap: 5, part: "ГЛАВА 5",
-        badge: "✓ ГЛАВА 5 ПРОЙДЕНА",
-        title: "КОНЕЦ 5-Й ГЛАВЫ",
-        sub: "Голосовое Эдика навсегда в чате. Соня не беременна, но в ней чужая кровь. Марка и Колю спалили в одной кровати, а аноним слил их видео из подвала.",
-        nextLabel: "Далее • Глава 6",
-        nextTitle: "КРЫША, ШАУРМА И ЗАПЕРТАЯ ДВЕРЬ",
-        nextBtn: "К Главе 6 →",
-        theme: "vampire"
-      },
+      { type: "chapter", chap: 5, part: "ГЛАВА 5", title: "НАКАЗАНИЕ И «УДАЛИТЬ ТОЛЬКО У СЕБЯ»", sub: "Слив голосового в общий чат, правда о тестах и самый неожиданный поворот истории.", theme: "passion" },
+      { chap: 5, part: "Глава 5", loc: "Квартира Эдика — утро", theme: "rain", narration: "Алина и Эдик просыпаются в разгромленной спальне — растрёпанные, сонные, в обнимку. У Эдика на шее фиолетовый засос, Алина в его толстовке. Оба ещё ржут над ночным соседом…" },
+      { chap: 5, part: "Глава 5", loc: "Квартира Эдика — утро", theme: "rage", fx: "shake", sfx: "🎙️ ГОЛОСОВОЕ • 01:14", narration: "…пока Эдик не открывает общий чат компании в ТГ. В 02:17 ночи телефон на кровати сам зажал запись и кинул туда голосовое на 1:14 — с грохотом торшера, долбёжом соседа по батарее, их матами и одновременным финалом. Уже 12 просмотров и реакции 🤡🔥💀." },
+      { chap: 5, part: "Глава 5", loc: "Общий чат компании — сообщение", theme: "rage", speaker: "Знакомый из чата", color: "c-other", text: "Бля, Эдик, ну хоть предупреждай, я это при маме на кухне включил…" },
+      { chap: 5, part: "Глава 5", loc: "Квартира Эдика — утро", theme: "rage", fx: "shake", sfx: "💀 УДАЛИТЬ ТОЛЬКО У СЕБЯ", narration: "Алина краснеет до ушей и лупит его подушкой. Эдик трясущимися пальцами жмёт «Удалить» — и в панике тыкает «Удалить только у себя». Алина зависает с мёртвыми глазами:", speaker: "Алина", color: "c-alina", text: "Ты гений, Эдик. Теперь оно там навечно, а ты его даже не видишь." },
+      { chap: 5, part: "Глава 5", loc: "Квартира Сони — день", theme: "rain", narration: "Отбившись во дворе от ржущих знакомых («Эдик, торшер-то выжил?»), они приходят к Соне. Та открывает дверь вся на нервах и молча суёт им свежий бланк из поликлиники.", speaker: "Соня", color: "c-sonya", text: "Я не беременна. Врач сказал, все эти семь тестов просто заглючили из-за дикого стресса и сбоя цикла." },
+      { chap: 5, part: "Глава 5", loc: "Квартира Сони — день", theme: "rain", narration: "Эдик и Алина выдыхают: «Ну слава богу! А Марк в курсе? Где он вообще?» Соня сжимает карман своей куртки, где лежит что-то твёрдое, и цедит сквозь зубы:", speaker: "Соня", color: "c-sonya", text: "Не отвечает. Только написал «Я нашёл этого ублюдка» и пропал. Но ничего… я его всё равно верну, любой ценой." },
+      { chap: 5, part: "Глава 5", loc: "Заброшенный подвал на окраине — сумерки", theme: "subway", narration: "В тёмном подвале сидит Коля. В кармане вибрирует старый телефон — он случайно врубает в общем чате голосовое Эдика на три секунды, кривится («Блять, ну и дебилы») и отшвыривает телефон." },
+      { chap: 5, part: "Глава 5", loc: "Заброшенный подвал — сумерки", theme: "vampire", fx: "shake", sfx: "🔦 СКРИП ЖЕЛЕЗНОЙ ДВЕРИ", narration: "Сверху со скрежетом распахивается дверь. По ступенькам спускается Марк с фонариком. Коля подскакивает на ноги: вспыхивают алые глаза, сверкают клыки. Но Марк подходит вплотную прямо к клыкам:", speaker: "Марк", color: "c-mark", text: "Ну давай, кусай, тварь! Или только с девчонками по балконам сосаться смелый?!" },
+      { chap: 5, part: "Глава 5", loc: "Заброшенный подвал — срыв масок", theme: "rage", fx: "shake", sfx: "💥 УДАР О СТЕНУ", narration: "Они сталкиваются грудь в грудь. Марк хватает Колю за воротник и впечатывает в стену. Вампир мог бы сломать его одним пальцем, но замирает и не отталкивает.", speaker: "Коля", color: "c-kolya", text: "Ты чё, реально ради Сони сюда припёрся?! Она тебе даже не нужна была!" },
+      { chap: 5, part: "Глава 5", loc: "Заброшенный подвал — признание", theme: "passion", fx: "flash", sfx: "⚡ ТОЧКА КИПЕНИЯ", narration: "Марк дышит ему прямо в губы, трясясь от копившейся ревности:", speaker: "Марк", color: "c-mark", text: "Какая нахуй Соня, придурок?! Ты правда думаешь, я две недели с ума сходил из-за неё?! Я сходил с ума, потому что ты полез к НЕЙ, а не ко МНЕ!!" },
+      { chap: 5, part: "Глава 5", loc: "Заброшенный подвал — тишина", theme: "passion", narration: "Алый свет в глазах Коли гаснет — остаётся только ошарашенный, голодный взгляд. Вся скрытая ревность наконец срывает крышу.", speaker: "Коля", color: "c-kolya", text: "Ты совсем ебанутый, Марк…" },
+      { chap: 5, part: "Глава 5", loc: "Заброшенный подвал — сумерки", theme: "passion", fx: "shake", narration: "Коля сам тянется вперёд. Они впиваются друг в друга в жёстком, злом, до крови кусающем поцелуе прямо у бетонной стены." },
+      { chap: 5, part: "Глава 5", loc: "Квартира Марка — ночь", theme: "passion", fx: "shake", sfx: "🚪 ДВЕРЬ НАРАСПАШКУ", narration: "Через полчаса они вваливаются в квартиру Марка, на ходу срывая одежду и сшибая выключатель в прихожей. В спальне Марк резко толкает Колю на кровать и нависает сверху, жёстко прижимая его запястья к подушке над головой." },
+      { chap: 5, part: "Глава 5", loc: "Спальня Марка — ночь", theme: "passion", narration: "Коля не сопротивляется — отдаёт Марку полный контроль. Марк оставляет красные следы на его шее и хрипло шепчет в ухо:", speaker: "Марк", color: "c-mark", text: "Ты виноват, Коля. За тот балкон. За ту ночь с Соней. За то, что свалил в свой подвал и оставил меня беситься. И сейчас я накажу тебя за каждую секунду…" },
+      { chap: 5, part: "Глава 5", loc: "Спальня Марка — ночь", theme: "passion", fx: "shake", sfx: "🔥 НАКАЗАНИЕ", narration: "Коля глухо стонет, впиваясь пальцами в простыни и плечи Марка. Жёсткая, ревнивая, обжигающая близость без тормозов: Марк властно задаёт резкий ритм, выбивая из ледяного вампира хриплые выдохи, дрожь и своё имя с губ." },
+      { chap: 5, part: "Глава 5", loc: "Спальня Марка — глубокая ночь", theme: "passion", narration: "Оба рушатся на смятые простыни, тяжело дыша. Позже, в темноте, Марк проводит пальцем по ключице Коли и тихо бросает:", speaker: "Марк", color: "c-mark", text: "Ещё раз попробуешь сбежать от меня — я тебя сам на солнце вытащу." },
+      { chap: 5, part: "Глава 5", loc: "Спальня Марка — глубокая ночь", theme: "passion", narration: "Коля впервые криво, по-настоящему улыбается в темноте и притягивает Марка ближе." },
+      { chap: 5, part: "Глава 5", loc: "Квартира Марка — следующее утро", theme: "rain", narration: "Утром Эдик, Алина и Соня приходят к Марку проверить, жив ли он. Дверь не заперта. Они заходят в коридор, открывают дверь спальни — и замирают на пороге в каменном шоке." },
+      { chap: 5, part: "Глава 5", loc: "Спальня Марка — утро", theme: "passion", fx: "flash", sfx: "👀 ПАЛЕВО ВЕКА", narration: "Посреди развороченной кровати, в обнимку под одним одеялом, голые по пояс и в засосах, лежат МАРК и КОЛЯ. Алина давится воздухом. У Эдика бровь улетает на лоб. У Сони от бешенства сжимаются кулаки." },
+      { chap: 5, part: "Глава 5", loc: "Спальня Марка — утро", theme: "passion", narration: "Коля лениво приоткрывает один глаз, смотрит на ошарашенную троицу в дверях — и абсолютно невозмутимо бросает:", speaker: "Коля", color: "c-kolya", text: "Дверь закройте, дует." },
+      { chap: 5, part: "Глава 5", loc: "Финал 5-й главы — общий чат", theme: "vampire", fx: "shake", sfx: "📱 СЛИВ ОТ АНОНИМА", narration: "И в ту же секунду у всех пятерых пиликают телефоны. В общий чат с левого аккаунта прилетает тёмное видео из подвала: в кадре клыки Коли — за секунду до того, как Марк впечатывает его в стену и целует.", speaker: "Аноним в общем чате", color: "c-other", text: "Сладкая парочка. Теперь вся тусовка знает, кто с кем. Вечером жду всех на крыше, или это видео улетит дальше." },
+      { type: "chapter_end", chap: 5, part: "ГЛАВА 5", badge: "✓ ГЛАВА 5 ПРОЙДЕНА", title: "КОНЕЦ 5-Й ГЛАВЫ", sub: "Голосовое Эдика навечно в чате. Марка и Колю спалили в одной кровати, а аноним слил видос из подвала. Впереди главный разнос между Марком и Соней.", nextLabel: "Далее • Глава 6", nextTitle: "«ЛЮБИМЫЙ ПУПСИК» И ПОТОП НА КРЫШЕ", nextBtn: "К Главе 6 →", theme: "rage" },
 
       // ================= ГЛАВА 6 =================
-      { type: "chapter", chap: 6, part: "ГЛАВА 6", title: "КРЫША, ШАУРМА И ЗАПЕРТАЯ ДВЕРЬ", sub: "Выход Борисисенко и Толстяка Чичи, пацанский шантаж и ловушка на крыше.", theme: "rage" },
+      { type: "chapter", chap: 6, part: "ГЛАВА 6", title: "«ЛЮБИМЫЙ ПУПСИК» И ПОТОП НА КРЫШЕ", sub: "Война Марка и Сони, выход Борисисенко с Чичей, баночка в кармане и позор под занавес.", theme: "rage" },
+      { chap: 6, part: "Глава 6", loc: "Спальня Марка — 5 секунд спустя", theme: "rage", fx: "shake", sfx: "🤬 СРЫВ МАРКА И СОНИ", narration: "Тишина взрывается. Соня не молчит — её рвёт на куски. Она влетает прямо в спальню, срывает одеяло с Марка и Коли и орёт так, что дребезжат стёкла:", speaker: "Соня", color: "c-sonya", text: "Ты, сука, меня шлюхой называл?! Ты меня из-за балкона с грязью смешал, а сам с ним тут засосы ставишь?!" },
+      { chap: 6, part: "Глава 6", loc: "Спальня Марка — утро", theme: "rage", narration: "Марк подскакивает в одних трусах, багровый от ярости:", speaker: "Марк", color: "c-mark", text: "Да закрой ты рот, Сонь! Мы с тобой расстались, помнишь?! Сама мне мозги ебала со своей беременностью, а теперь припёрлась права качать?!" },
+      { chap: 6, part: "Глава 6", loc: "Спальня Марка — утро", theme: "rain", narration: "Коля спокойно натягивает футболку, поглядывая в телефон:", speaker: "Коля", color: "c-kolya", text: "Если вы закончили орать, нам вообще-то видос в общий чат слили." },
+      { chap: 6, part: "Глава 6", loc: "Дорога на крышу — вечер", theme: "rain", narration: "Вся дорога до крыши превращается в бесконечный, громкий срач Марка и Сони — они поливают друг друга матом за все прошлые недели, пока Эдик и Алина просто идут сзади и молча фейспалмят." },
+      { chap: 6, part: "Глава 6", loc: "Заброшенная крыша — сумерки", theme: "vampire", fx: "vampire", sfx: "🩸 ВЫХОД ИЗ ТЕНИ", narration: "На крыше их ждут два силуэта. Первый стоит максимально пафосно в оверсайз-косухе. Второй — широкий — и в тишине громко что-то жуёт. Глаза Коли вспыхивают алым:", speaker: "Коля", color: "c-kolya", text: "Разворачивайтесь, крысы! Кто вы нахуй такие?!" },
+      { chap: 6, part: "Глава 6", loc: "Заброшенная крыша — разоблачение", theme: "party", fx: "flash", sfx: "🌯 ЛЕГЕНДЫ РАЙОНА", narration: "Силуэты поворачиваются. Перед ними, убрав волосы за ухо с каменным лицом главной решалы района, стоит БОРИСИСЕНКО, а рядом — ТОЛСТЯК ЧИЧА с недоеденной шаурмой и селфи-палкой с пауэрбанком.", speaker: "Эдик", color: "c-edik", text: "…Борисисенко?! Чича?! Вы чё, ебанутые?!" },
+      { chap: 6, part: "Глава 6", loc: "Заброшенная крыша — сумерки", theme: "party", narration: "Толстяк Чича спокойно откусывает шаурму и машет селфи-палкой с набитым ртом:", speaker: "Толстяк Чича", color: "c-chicha", text: "А чё вы думали, фотка на балконе сама сделалась? Я просто на той вписке за пивом пошёл, смотрю — Соня с Колей сосутся. Ну я и щёлкнул. А потом мы с Борисисенко за вами проследили и вообще ахуели, чё у вас тут за «Сумерки» с гей-драмой!" },
+      { chap: 6, part: "Глава 6", loc: "Заброшенная крыша — сумерки", theme: "rage", narration: "Борисисенко поправляет косуху, с максимально серьёзным видом делает шаг вперёд и крутит в пальцах телефон:", speaker: "Борисисенко", color: "c-boris", text: "Заткнись, Чича, не сбивай пафос. Короче, расклад такой: у меня в облаке всё — и подвал с клыками, и голосовое Эдика в оригинале. Либо вы меня слушаете, либо завтра весь город узнает, что Марк встречается с 500-летним дедом!" },
+      { chap: 6, part: "Глава 6", loc: "Заброшенная крыша — перепалка", theme: "rage", speaker: "Марк", color: "c-mark", text: "Он не дед!! В смысле — да пошла ты нахуй, Борисисенко!!" },
+      { chap: 6, part: "Глава 6", loc: "Заброшенная крыша — перепалка", theme: "rain", narration: "Коля стоит рядом, скрестив руки, и абсолютно серьёзно поворачивается к Марку:", speaker: "Коля", color: "c-kolya", text: "Вообще-то мне реально пятьсот лет, технически она права." },
+      { chap: 6, part: "Глава 6", loc: "Заброшенная крыша — перепалка", theme: "rage", speaker: "Марк", color: "c-mark", text: "Заткнись, блять, ты вообще не помогаешь!" },
+      { chap: 6, part: "Глава 6", loc: "Заброшенная крыша — признание", theme: "rage", narration: "Эдик и Коля делают шаг вперёд, но Борисисенко вдруг резко мрачнеет, теряя весь пафос, и поднимает руки:", speaker: "Борисисенко", color: "c-boris", text: "Стойте! Не в понтах дело. Мне неделю назад какой-то левый тип в телеге скинул полтос на карту, чтобы я проследила за Колей и сняла его клыки. Я думала, пранк… пока вчера в подвале сама не обосралась." },
+      { chap: 6, part: "Глава 6", loc: "Заброшенная крыша — сумерки", theme: "rain", narration: "Толстяк Чича нервно дожёвывает лаваш и оглядывается на выход:", speaker: "Толстяк Чича", color: "c-chicha", text: "Пацаны, она не врёт. Этот тип написал, что если мы вас всех сегодня на крышу не выманим — нам с Борисисенко хана. Мы вообще просто шаурмы поесть хотели…" },
+      { chap: 6, part: "Глава 6", loc: "Заброшенная крыша — ЛОВУШКА", theme: "rage", fx: "shake", sfx: "🔒 БАХ! ДВЕРЬ ЗАПЕРТА!", narration: "Тяжёлая железная дверь выхода на крышу с оглушительным лязгом захлопывается снаружи — кто-то поворачивает замок! Марк бросается к ручке, дёргает со всей дури — намертво." },
+      { chap: 6, part: "Глава 6", loc: "Заброшенная крыша — разборка Марка и Сони", theme: "rage", narration: "Из-за запертой двери у Марка окончательно срывает крышу, и он кидается прямо на Соню:", speaker: "Марк", color: "c-mark", text: "Это сто процентов твои тупые мутки, Сонь!! Ты меня всю неделю преследуешь, телефон обрываешь, ты больная на всю голову!!" },
+      { chap: 6, part: "Глава 6", loc: "Заброшенная крыша — потасовка", theme: "rage", speaker: "Соня", color: "c-sonya", text: "Да пошёл ты нахуй, Марк! Я просто хотела, чтобы ты хоть раз посмотрел на меня, а не на него!!" },
+      { chap: 6, part: "Глава 6", loc: "Заброшенная крыша — ПОЗОР ВЕКА", theme: "party", fx: "flash", sfx: "🫙 БАНКА НА БЕТОНЕ!", narration: "Соня толкает Марка, тот резко дёргает её за куртку — и из внутреннего кармана Сони вылетает маленькая пластиковая баночка для анализов. Она со стуком катится по бетону и останавливается ровно под фонарём. На крышке кривым почерком Сони наклеена розовая бумажка: «ЛЮБИМЫЙ ПУПСИК ❤️». А внутри — сперма." },
+      { chap: 6, part: "Глава 6", loc: "Заброшенная крыша — гробовая тишина", theme: "party", narration: "Все шестеро замирают и смотрят на баночку. Толстяк Чича щурится, наклоняясь с шаурмой:", speaker: "Толстяк Чича", color: "c-chicha", text: "Бля… это чё, майонез?" },
+      { chap: 6, part: "Глава 6", loc: "Заброшенная крыша — шок", theme: "rage", narration: "Алина в ужасе отходит назад. Марк бледнеет, потом багровеет так, что вот-вот лопнет, и тычет пальцем в баночку:", speaker: "Марк", color: "c-mark", text: "СОНЯ!! КАКОГО ХУЯ?! ЭТО ЧЁ, МОЯ СПЕРМА?! ОТКУДА ОНА У ТЕБЯ В КАРМАНЕ, ПСИХУШКА?! ИЛИ ТЫ ЕЁ У КОЛИ СПИЗДИЛА?!" },
+      { chap: 6, part: "Глава 6", loc: "Заброшенная крыша — истерика", theme: "rage", narration: "Соня горит со стыда, глаза бегают, она заикается на всю крышу:", speaker: "Соня", color: "c-sonya", text: "Я… я просто перестраховалась! Вдруг ты меня бросишь — а так ты бы никуда не делся… или на ДНК… БЛЯТЬ, ОТДАЙ БАНКУ!!" },
+      { chap: 6, part: "Глава 6", loc: "Заброшенная крыша — ПОТОП", theme: "rage", fx: "shake", sfx: "🩸 БЕЗ ВСЯКОЙ МИСТИКИ", narration: "Соня кидается за баночкой, резко нагибается, схватывает её — и вдруг замирает с перекошенным от боли и ужаса лицом, хватаясь за низ живота. По её ногам и светлым джинсам прямо там, посреди крыши, расползается яркое красное пятно." },
+      { chap: 6, part: "Глава 6", loc: "Заброшенная крыша — паника", theme: "rage", speaker: "Алина", color: "c-alina", text: "ОЙ БЛЯТЬ! СОНЯ, ЧТО С ТОБОЙ?! ЭТО ЧТО, ОПЯТЬ КАКАЯ-ТО КРОВЬ?! МЫ ЩАС ВСЕ СДОХНЕМ?!" },
+      { chap: 6, part: "Глава 6", loc: "Заброшенная крыша — крик души", theme: "party", fx: "shake", narration: "Коля в шоке шарахается назад, Борисисенко кричит Чиче доставать салфетки. Соня, красная как свёкла, сквозь слёзы стыда и спазмы орёт во всё горло:", speaker: "Соня", color: "c-sonya", text: "ДА КАКАЯ НАХУЙ МИСТИЧЕСКАЯ КРОВЬ, ДЕБИЛЫ?! ЗАДЕРЖКА ПРОШЛА! У МЕНЯ ПРОСТО МЕСЯЧНЫЕ ПОЛИЛИСЬ, ПРЯМ ЩАС, БЛЯТЬ!!" },
+      { chap: 6, part: "Глава 6", loc: "Заброшенная крыша — финал", theme: "rain", narration: "Марк смотрит на Соню в кровище, на баночку «ЛЮБИМЫЙ ПУПСИК» в её сжатом кулаке — и просто садится на корточки, закрывая лицо руками:", speaker: "Марк", color: "c-mark", text: "Господи… за что мне всё это…" },
+      { chap: 6, part: "Глава 6", loc: "Заброшенная крыша — клиффхэнгер", theme: "subway", fx: "flash", sfx: "🔑 СКРИП ЗАМКА", narration: "И ровно в эту секунду в запертой железной двери сзади медленно проворачивается ключ, и дверь со скрипом приоткрывается…" },
 
-      { chap: 6, part: "Глава 6", loc: "Спальня Марка — 5 минут спустя", theme: "rage", fx: "shake", sfx: "🤬 ПОЛНЫЙ ХАОС",
-        narration: "В квартире Марка стоит ор. Марк судорожно натягивает штаны, красный как варёный рак, пока Коля абсолютно спокойно стоит рядом без футболки, весь в засосах, и пьёт воду прямо из кружки Марка.",
-        speaker: "Марк", color: "c-mark",
-        text: "Да это вообще не то, о чём вы подумали! Вы чё на меня так смотрите?!" },
+      { type: "end", chap: 6, part: "ГЛАВА 6", badge: "✓ ГЛАВА 6 ПРОЙДЕНА", title: "КОНЕЦ 6-Й ГЛАВЫ", sub: "Никакого монстра — только баночка «любимый пупсик», внезапные месячные на крыше и позор Марка с Соней на глазах у Борисисенко и Чичи. А дверь уже открывается…", theme: "rage" }
+    ];
 
-      { chap: 6, part: "Глава 6", loc: "Спальня Марка — утро", theme: "rain",
-        speaker: "Алина", color: "c-alina",
-        text: "Да мы и не думали, Марк. Нам просто только что в общий чат видос кинули, как вы в подвале друг друга жрёте." },
-
-      { chap: 6, part: "Глава 6", loc: "Спальня Марка — утро", theme: "rain",
-        narration: "Эдик мрачно смотрит в телефон — под видео с подвала уже летят реакции и сообщения со всей тусовки.",
-        speaker: "Эдик", color: "c-edik",
-        text: "Короче, у нас теперь у всех компромат в чате. Вечером идём всей толпой на эту крышу и ломаем анониму ебальник, пока видос дальше не улетел." },
-
-      { chap: 6, part: "Глава 6", loc: "Спальня Марка — утро", theme: "vampire",
-        narration: "Соня молчит в углу, сжимая кулаки до хруста. Ей всё хуже от «чужой крови», зрачки на секунду неестественно темнеют.",
-        speaker: "Соня", color: "c-sonya",
-        text: "Я сама ему шею сверну." },
-
-      { chap: 6, part: "Глава 6", loc: "Заброшенная крыша — сумерки, ветер", theme: "rain",
-        narration: "Вечер. Вся пятёрка поднимается на ту самую крышу. Марк с Колей всю дорогу делают вид, что просто идут рядом, но когда Коля подходит к краю, Марк на автомате дёргает его за рукав. Впереди, спиной к ним, стоят два тёмных силуэта." },
-
-      { chap: 6, part: "Глава 6", loc: "Заброшенная крыша — сумерки", theme: "vampire", fx: "vampire", sfx: "🩸 ВЫХОД ИЗ ТЕНИ",
-        narration: "Один силуэт стоит максимально пафосно, засунув руки в карманы. Второй — мощный, широкий — и в гробовой тишине подозрительно громко что-то жуёт. Глаза Коли вспыхивают алым:",
-        speaker: "Коля", color: "c-kolya",
-        text: "Разворачивайся, крыса! Кто ты нахуй такой?!" },
-
-      { chap: 6, part: "Глава 6", loc: "Заброшенная крыша — разоблачение", theme: "party", fx: "flash", sfx: "🌯 ЛЕГЕНДЫ РАЙОНА",
-        narration: "Силуэты медленно поворачиваются. Перед ними с каменным лицом криминального босса стоит БОРИСИСЕНКО, а рядом — ТОЛСТЯК ЧИЧА с недоеденной шаурмой в одной руке и селфи-палкой с пауэрбанком в другой. На крыше повисает мёртвая пауза.",
-        speaker: "Эдик", color: "c-edik",
-        text: "…Борисисенко?! Чича?! Вы чё, ебанутые?!" },
-
-      { chap: 6, part: "Глава 6", loc: "Заброшенная крыша — сумерки", theme: "party",
-        narration: "Толстяк Чича спокойно откусывает шаурму и машет селфи-палкой с набитым ртом:",
-        speaker: "Толстяк Чича", color: "c-chicha",
-        text: "А чё вы думали, фотка на балконе сама сделалась? Я просто на той вписке за пивом пошёл, смотрю — Соня с Колей сосутся. Ну я и щёлкнул. А потом мы с Борисисенко за вами по приколу проследили и вообще ахуели, чё у вас тут за «Сумерки» с гей-драмой!" },
-
-      { chap: 6, part: "Глава 6", loc: "Заброшенная крыша — сумерки", theme: "rage",
-        narration: "Борисисенко с абсолютно серьёзным лицом мафиози делает шаг вперёд и крутит в пальцах телефон:",
-        speaker: "Борисисенко", color: "c-boris",
-        text: "Заткнись, Чича, не сбивай пафос. Короче, расклад такой: у меня в облаке всё — и подвал с клыками, и голосовое Эдика в оригинале. Либо вы сейчас слушаете меня, либо завтра весь город узнает, что Марк встречается с 500-летним дедом!" },
-
-      { chap: 6, part: "Глава 6", loc: "Заброшенная крыша — перепалка", theme: "rage",
-        speaker: "Марк", color: "c-mark",
-        text: "Он не дед!! В смысле — да пошёл ты нахуй, Борисисенко!!" },
-
-      { chap: 6, part: "Глава 6", loc: "Заброшенная крыша — перепалка", theme: "rain",
-        narration: "Коля стоит рядом, скрестив руки, и абсолютно серьёзно поворачивается к Марку:",
-        speaker: "Коля", color: "c-kolya",
-        text: "Вообще-то мне реально пятьсот лет, технически он прав." },
-
-      { chap: 6, part: "Глава 6", loc: "Заброшенная крыша — перепалка", theme: "rage",
-        speaker: "Марк", color: "c-mark",
-        text: "Заткнись, блять, ты вообще не помогаешь!" },
-
-      { chap: 6, part: "Глава 6", loc: "Заброшенная крыша — резкий поворот", theme: "rage",
-        narration: "Эдик и Коля уже делают шаг вперёд, чтобы скинуть обоих с крыши, но Борисисенко вдруг резко мрачнеет, теряя весь пафос, и поднимает руки:",
-        speaker: "Борисисенко", color: "c-boris",
-        text: "Стойте! Не в понтах дело. Мне неделю назад какой-то левый тип в телеге скинул полтос на карту, чтобы я проследил за Колей и снял его клыки. Я думал, это пранк… пока вчера в подвале сам не обосрался, когда у него глаза загорелись." },
-
-      { chap: 6, part: "Глава 6", loc: "Заброшенная крыша — сумерки", theme: "rain",
-        narration: "Толстяк Чича нервно дожёвывает лаваш и оглядывается на выход с крыши:",
-        speaker: "Толстяк Чича", color: "c-chicha",
-        text: "Пацаны, он не врёт. Этот тип написал, что если мы вас всех сегодня на крышу не выманим — нам с Борисисенко хана. Мы вообще просто шаурмы поесть хотели…" },
-
-      { chap: 6, part: "Глава 6", loc: "Заброшенная крыша — ЛОВУШКА", theme: "rage", fx: "shake", sfx: "🔒 БАХ! ДВЕРЬ ЗАПЕРТА!",
-        narration: "Не успевает Чича договорить, как тяжёлая железная дверь выхода на крышу с оглушительным лязгом захлопывается снаружи — кто-то поворачивает замок! Марк бросается к ручке, дёргает со всей дури — намертво." },
-
-      { chap: 6, part: "Глава 6", loc: "Заброшенная крыша — паника", theme: "rage",
-        narration: "Алина орёт матом, Эдик хватает Борисисенко за куртку, а Толстяк Чича от страха прикрывается остатками шаурмы. И вдруг все резко замолкают…" },
-
-      { chap: 6, part: "Глава 6", loc: "Заброшенная крыша — ПРОБУЖДЕНИЕ", theme: "vampire", fx: "vampire", sfx: "🩸 ЧУЖАЯ КРОВЬ",
-        narration: "Соня сгибается пополам, хватаясь за горло, а потом медленно поднимает голову. В сумерках её глаза вспыхивают точно таким же ледяным алым огнём, как у Коли! Коля в шоке отшатывается:",
-        speaker: "Коля", color: "c-kolya",
-        text: "Нет… это невозможно… я её даже не кусал…" },
-
-      { chap: 6, part: "Глава 6", loc: "Заброшенная крыша — финал", theme: "vampire",
-        narration: "Соня медленно поворачивает голову к запертой железной двери. Её голос звучит пугающе ровно и чуждо:",
-        speaker: "Соня", color: "c-sonya",
-        text: "Он уже на лестнице. Я слышу его пульс… и я его знаю." },
-
-      { chap: 6, part: "Глава 6", loc: "Заброшенная крыша — последние секунды", theme: "subway", fx: "shake", sfx: "👣 ШАГИ ЗА ДВЕРЬЮ",
-        narration: "За дверью слышны тяжёлые, неторопливые шаги. Коля встаёт перед Марком, загораживая его плечом. Эдик прикрывает Алину. Бледный Борисисенко шепчет на ухо Чиче:",
-        speaker: "Борисисенко", color: "c-boris",
-        text: "Чича, беги к краю, может на дерево прыгнем…" },
-
-      { chap: 6, part: "Глава 6", loc: "Заброшенная крыша — клиффхэнгер", theme: "subway", fx: "flash", sfx: "🔑 СКРИП ЗАМКА",
-        speaker: "Толстяк Чича", color: "c-chicha",
-        text: "Я с таким весом только в асфальт, бро…" },
-
-      { chap: 6, part: "Глава 6", loc: "Заброшенная крыша — клиффхэнгер", theme: "vampire",
-        narration: "Ключ проворачивается в замке. Железная дверь медленно приоткрывается, и на пороге появляется знакомый силуэт…" },
-
-      {
-        type: "end", chap: 6, part: "ГЛАВА 6",
-        badge: "✓ ГЛАВА 6 ПРОЙДЕНА",
-        title: "КОНЕЦ 6-Й ГЛАВЫ",
-        sub: "Борисисенко и Толстяк Чича выманили всех на крышу. У Сони загорелись алые глаза. Все заперты, а дверь уже открывается… Продолжение следует!",
-        theme: "vampire"
-      }
-
-    // Вычисляем границы каждой главы (старт и конец)
     const CHAPTERS = [];
     STORY.forEach((item, idx) => {
-      if (item.type === "chapter") {
-        CHAPTERS.push({ num: item.chap, idx, endIdx: idx, part: item.part, title: item.title });
-      } else if (item.type === "chapter_end" || item.type === "end") {
+      if (item.type === "chapter") CHAPTERS.push({ num: item.chap, idx, endIdx: idx, part: item.part, title: item.title });
+      else if (item.type === "chapter_end" || item.type === "end") {
         const ch = CHAPTERS.find(c => c.num === item.chap);
         if (ch) ch.endIdx = idx;
       }
     });
 
-    // Работа с сохранениями (текущий слайд, начатые и завершённые главы)
     function loadJSON(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch(e) { return fallback; }
+      try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch(e) { return fallback; }
     }
-
     let current = parseInt(localStorage.getItem("alien_blood_idx") || "0", 10);
     if (isNaN(current) || current < 0 || current >= STORY.length) current = 0;
-
     let completedChaps = new Set(loadJSON("alien_blood_completed", []));
     let startedChaps   = new Set(loadJSON("alien_blood_started", []));
     let maxByChap      = loadJSON("alien_blood_max_by_chap", {});
@@ -1101,249 +424,111 @@
       } catch(e) {}
     }
 
-    const appEl         = document.getElementById("app");
-    const contentEl     = document.getElementById("content");
-    const progressEl    = document.getElementById("progress");
-    const partBadge     = document.getElementById("part-badge");
-    const locBadge      = document.getElementById("loc-badge");
-    const counterEl     = document.getElementById("counter");
-    const flashEl       = document.getElementById("flash-overlay");
-    const modalEl       = document.getElementById("modal");
-    const chapterListEl = document.getElementById("chapter-list");
-    const statsCountEl  = document.getElementById("stats-count");
-    const statsBarEl    = document.getElementById("stats-bar");
+    const appEl = document.getElementById("app"), contentEl = document.getElementById("content");
+    const progressEl = document.getElementById("progress"), partBadge = document.getElementById("part-badge");
+    const locBadge = document.getElementById("loc-badge"), counterEl = document.getElementById("counter");
+    const flashEl = document.getElementById("flash-overlay"), modalEl = document.getElementById("modal");
+    const chapterListEl = document.getElementById("chapter-list"), statsCountEl = document.getElementById("stats-count");
+    const statsBarEl = document.getElementById("stats-bar");
 
-    // Рендер красивого меню глав с цветами (зелёный / жёлтый / серый)
     function renderChapterMenu() {
       chapterListEl.innerHTML = "";
       const currentChap = STORY[current] ? STORY[current].chap : 0;
-
       const doneCount = completedChaps.size;
       statsCountEl.textContent = `${doneCount} из ${CHAPTERS.length} глав`;
       statsBarEl.style.width = `${(doneCount / CHAPTERS.length) * 100}%`;
 
       CHAPTERS.forEach(ch => {
-        const isDone    = completedChaps.has(ch.num);
+        const isDone = completedChaps.has(ch.num);
         const isReading = !isDone && (ch.num === currentChap || startedChaps.has(ch.num));
-
-        let statusClass = "status-unread";
-        let iconText    = String(ch.num);
-        let pillText    = "Не начато";
-
-        if (isDone) {
-          statusClass = "status-done";
-          iconText    = "✓";
-          pillText    = "Прочитано";
-        } else if (isReading) {
-          statusClass = "status-reading";
-          iconText    = "▶";
+        let statusClass = "status-unread", iconText = String(ch.num), pillText = "Не начато";
+        if (isDone) { statusClass = "status-done"; iconText = "✓"; pillText = "Прочитано"; }
+        else if (isReading) {
+          statusClass = "status-reading"; iconText = "▶";
           const totalInChap = Math.max(1, ch.endIdx - ch.idx);
           const bestIdx = Math.max(ch.idx, maxByChap[ch.num] || ch.idx);
           const pct = Math.min(99, Math.max(5, Math.round(((bestIdx - ch.idx) / totalInChap) * 100)));
           pillText = `Читаете • ${pct}%`;
         }
-
         const btn = document.createElement("button");
         btn.className = `chap-btn ${statusClass}`;
-        btn.innerHTML = `
-          <div class="chap-icon">${iconText}</div>
-          <div class="chap-info">
-            <div class="chap-num-row">
-              <span class="chap-label">${ch.part}</span>
-              <span class="chap-status-pill">${pillText}</span>
-            </div>
-            <div class="chap-title">${ch.title}</div>
-          </div>
-        `;
-        btn.onclick = (e) => {
-          e.stopPropagation();
-          goTo(ch.idx);
-          modalEl.classList.remove("open");
-        };
+        btn.innerHTML = `<div class="chap-icon">${iconText}</div><div class="chap-info"><div class="chap-num-row"><span class="chap-label">${ch.part}</span><span class="chap-status-pill">${pillText}</span></div><div class="chap-title">${ch.title}</div></div>`;
+        btn.onclick = (e) => { e.stopPropagation(); goTo(ch.idx); modalEl.classList.remove("open"); };
         chapterListEl.appendChild(btn);
       });
     }
 
     function triggerFX(fx, isChapterEnd) {
-      appEl.classList.remove("shake");
-      flashEl.classList.remove("run");
-      document.body.classList.remove("fx-vampire");
-
-      if (isChapterEnd) {
-        haptic("success");
-        return;
-      }
-      if (fx === "shake") {
-        void appEl.offsetWidth;
-        appEl.classList.add("shake");
-        haptic("heavy");
-      } else if (fx === "flash") {
-        void flashEl.offsetWidth;
-        flashEl.classList.add("run");
-        haptic("medium");
-      } else if (fx === "vampire") {
-        document.body.classList.add("fx-vampire");
-        haptic("medium");
-      } else {
-        haptic("light");
-      }
+      appEl.classList.remove("shake"); flashEl.classList.remove("run"); document.body.classList.remove("fx-vampire");
+      if (isChapterEnd) { haptic("success"); return; }
+      if (fx === "shake") { void appEl.offsetWidth; appEl.classList.add("shake"); haptic("heavy"); }
+      else if (fx === "flash") { void flashEl.offsetWidth; flashEl.classList.add("run"); haptic("medium"); }
+      else if (fx === "vampire") { document.body.classList.add("fx-vampire"); haptic("medium"); }
+      else haptic("light");
     }
 
     function render() {
       const slide = STORY[current];
-
       if (slide.chap > 0) {
         startedChaps.add(slide.chap);
         maxByChap[slide.chap] = Math.max(maxByChap[slide.chap] || 0, current);
-        if (slide.type === "chapter_end" || slide.type === "end") {
-          completedChaps.add(slide.chap);
-        }
+        if (slide.type === "chapter_end" || slide.type === "end") completedChaps.add(slide.chap);
       }
       saveProgress();
 
       document.body.className = "theme-" + (slide.theme || "rain");
       triggerFX(slide.fx, slide.type === "chapter_end" || slide.type === "end");
 
-      const pct = ((current + 1) / STORY.length) * 100;
-      progressEl.style.width = pct + "%";
+      progressEl.style.width = (((current + 1) / STORY.length) * 100) + "%";
       counterEl.textContent = `${current + 1} / ${STORY.length}`;
       partBadge.textContent = slide.part || "ЧУЖАЯ КРОВЬ";
-      locBadge.textContent = slide.loc || (
-        slide.type === "chapter" ? slide.title :
-        slide.type === "chapter_end" || slide.type === "end" ? "Финал главы" :
-        "Мистическая драма"
-      );
+      locBadge.textContent = slide.loc || (slide.type === "chapter" ? slide.title : (slide.type === "chapter_end" || slide.type === "end" ? "Финал главы" : "Мистическая драма"));
 
       let html = "";
-
       if (slide.type === "title") {
-        html = `
-          <div class="card center-card">
-            <div class="blood-title">${slide.title}</div>
-            <div class="subtitle">${slide.sub}</div>
-            <div class="tap-pill">${slide.hint}</div>
-          </div>`;
+        html = `<div class="card center-card"><div class="blood-title">${slide.title}</div><div class="subtitle">${slide.sub}</div><div class="tap-pill">${slide.hint}</div></div>`;
       } else if (slide.type === "chapter") {
-        html = `
-          <div class="card center-card">
-            <div class="chapter-num">${slide.part}</div>
-            <div class="chapter-name">${slide.title}</div>
-            <div class="subtitle">${slide.sub}</div>
-            <div class="tap-pill">Тапай, чтобы начать →</div>
-          </div>`;
+        html = `<div class="card center-card"><div class="chapter-num">${slide.part}</div><div class="chapter-name">${slide.title}</div><div class="subtitle">${slide.sub}</div><div class="tap-pill">Тапай, чтобы начать →</div></div>`;
       } else if (slide.type === "chapter_end") {
-        html = `
-          <div class="card center-card">
-            <div class="done-pill">${slide.badge}</div>
-            <div class="blood-title" style="font-size:29px;">${slide.title}</div>
-            <div class="divider"></div>
-            <div class="subtitle">${slide.sub}</div>
-            <div class="next-preview-box">
-              <div class="next-preview-label">${slide.nextLabel}</div>
-              <div class="next-preview-title">${slide.nextTitle}</div>
-            </div>
-            <div class="end-btns">
-              <button class="action-btn" id="next-chap-btn">${slide.nextBtn}</button>
-              <button class="action-btn sec" id="chapters-end">☰ Главы</button>
-            </div>
-          </div>`;
+        html = `<div class="card center-card"><div class="done-pill">${slide.badge}</div><div class="blood-title" style="font-size:29px;">${slide.title}</div><div class="divider"></div><div class="subtitle">${slide.sub}</div><div class="next-preview-box"><div class="next-preview-label">${slide.nextLabel}</div><div class="next-preview-title">${slide.nextTitle}</div></div><div class="end-btns"><button class="action-btn" id="next-chap-btn">${slide.nextBtn}</button><button class="action-btn sec" id="chapters-end">☰ Главы</button></div></div>`;
       } else if (slide.type === "end") {
-        html = `
-          <div class="card center-card">
-            <div class="done-pill">${slide.badge}</div>
-            <div class="blood-title" style="font-size:29px;">${slide.title}</div>
-            <div class="divider"></div>
-            <div class="subtitle">${slide.sub}</div>
-            <div class="end-btns">
-              <button class="action-btn" id="restart-end">↺ Читать заново</button>
-              <button class="action-btn sec" id="chapters-end">☰ Главы</button>
-            </div>
-          </div>`;
+        html = `<div class="card center-card"><div class="done-pill">${slide.badge}</div><div class="blood-title" style="font-size:29px;">${slide.title}</div><div class="divider"></div><div class="subtitle">${slide.sub}</div><div class="end-btns"><button class="action-btn" id="restart-end">↺ Читать заново</button><button class="action-btn sec" id="chapters-end">☰ Главы</button></div></div>`;
       } else {
         html = `<div class="card">`;
         if (slide.sfx) html += `<div class="sfx-tag">${slide.sfx}</div>`;
         if (slide.narration) html += `<div class="narration">${slide.narration}</div>`;
-        if (slide.text) {
-          html += `
-            <div class="dialogue-box">
-              <div class="speaker ${slide.color || 'c-other'}">${slide.speaker}</div>
-              <div class="speech">«${slide.text}»</div>
-            </div>`;
-        }
+        if (slide.text) html += `<div class="dialogue-box"><div class="speaker ${slide.color || 'c-other'}">${slide.speaker}</div><div class="speech">«${slide.text}»</div></div>`;
         html += `</div>`;
       }
-
       contentEl.innerHTML = html;
 
-      const nBtn = document.getElementById("next-chap-btn");
-      const rBtn = document.getElementById("restart-end");
-      const cBtn = document.getElementById("chapters-end");
+      const nBtn = document.getElementById("next-chap-btn"), rBtn = document.getElementById("restart-end"), cBtn = document.getElementById("chapters-end");
       if (nBtn) nBtn.onclick = (e) => { e.stopPropagation(); next(); };
       if (rBtn) rBtn.onclick = (e) => { e.stopPropagation(); goTo(0); };
       if (cBtn) cBtn.onclick = (e) => { e.stopPropagation(); openMenu(); };
     }
 
-    function openMenu() {
-      renderChapterMenu();
-      modalEl.classList.add("open");
-    }
+    function openMenu() { renderChapterMenu(); modalEl.classList.add("open"); }
+    function next() { if (current < STORY.length - 1) { current++; render(); } }
+    function prev() { if (current > 0) { current--; render(); } }
+    function goTo(idx) { current = Math.max(0, Math.min(STORY.length - 1, idx)); render(); }
 
-    function next() {
-      if (current < STORY.length - 1) { current++; render(); }
-    }
-    function prev() {
-      if (current > 0) { current--; render(); }
-    }
-    function goTo(idx) {
-      current = Math.max(0, Math.min(STORY.length - 1, idx));
-      render();
-    }
-
-    // Тап по экрану: левая четверть = назад, остальной экран = дальше
     document.getElementById("stage").addEventListener("click", (e) => {
       if (modalEl.classList.contains("open")) return;
-      if (e.clientX < window.innerWidth * 0.25) prev();
-      else next();
+      if (e.clientX < window.innerWidth * 0.25) prev(); else next();
     });
-
-    // Клавиатура на ПК
     document.addEventListener("keydown", (e) => {
       if (modalEl.classList.contains("open")) return;
-      if (e.code === "Space" || e.code === "ArrowRight" || e.code === "Enter") {
-        e.preventDefault(); next();
-      } else if (e.code === "ArrowLeft") {
-        e.preventDefault(); prev();
-      }
+      if (e.code === "Space" || e.code === "ArrowRight" || e.code === "Enter") { e.preventDefault(); next(); }
+      else if (e.code === "ArrowLeft") { e.preventDefault(); prev(); }
     });
-
-    // Кнопки меню
-    document.getElementById("open-menu").addEventListener("click", (e) => {
-      e.stopPropagation();
-      openMenu();
-    });
-    document.getElementById("close-menu").addEventListener("click", (e) => {
-      e.stopPropagation();
-      modalEl.classList.remove("open");
-    });
-    modalEl.addEventListener("click", (e) => {
-      if (e.target === modalEl) modalEl.classList.remove("open");
-    });
-
-    document.getElementById("btn-to-start").addEventListener("click", (e) => {
-      e.stopPropagation();
-      goTo(0);
-      modalEl.classList.remove("open");
-    });
-
+    document.getElementById("open-menu").addEventListener("click", (e) => { e.stopPropagation(); openMenu(); });
+    document.getElementById("close-menu").addEventListener("click", (e) => { e.stopPropagation(); modalEl.classList.remove("open"); });
+    modalEl.addEventListener("click", (e) => { if (e.target === modalEl) modalEl.classList.remove("open"); });
+    document.getElementById("btn-to-start").addEventListener("click", (e) => { e.stopPropagation(); goTo(0); modalEl.classList.remove("open"); });
     document.getElementById("btn-reset-all").addEventListener("click", (e) => {
-      e.stopPropagation();
-      completedChaps.clear();
-      startedChaps.clear();
-      maxByChap = {};
-      current = 0;
-      saveProgress();
-      render();
-      renderChapterMenu();
+      e.stopPropagation(); completedChaps.clear(); startedChaps.clear(); maxByChap = {}; current = 0;
+      saveProgress(); render(); renderChapterMenu();
     });
 
     render();
