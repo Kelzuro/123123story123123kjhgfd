@@ -28,9 +28,7 @@
       position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
       box-shadow: inset 0 0 110px rgba(255, 0, 40, 0.7); transition: opacity 0.5s ease;
     }
-    body.theme-vampire #vampire-glow, body.fx-vampire #vampire-glow {
-      opacity: 1; animation: vampPulse 2s infinite alternate;
-    }
+    body.theme-vampire #vampire-glow, body.fx-vampire #vampire-glow { opacity: 1; animation: vampPulse 2s infinite alternate; }
     @keyframes vampPulse {
       from { box-shadow: inset 0 0 70px rgba(220, 0, 35, 0.45); }
       to   { box-shadow: inset 0 0 140px rgba(255, 0, 45, 0.85); }
@@ -56,11 +54,13 @@
     .meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
     .part-badge { font-size: 11px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: #ff476f; }
     .loc-badge { font-size: 13px; color: rgba(255,255,255,0.68); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hdr-btns { display: flex; gap: 7px; flex-shrink: 0; }
     .menu-btn {
       background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.16); color: #fff;
       padding: 7px 13px; border-radius: 11px; font-size: 13px; font-weight: 700; cursor: pointer; flex-shrink: 0;
     }
     .menu-btn:active { transform: scale(0.95); background: rgba(255,255,255,0.2); }
+    .admin-btn { background: rgba(250,204,21,0.16); border-color: rgba(250,204,21,0.5); color: #fde047; display: none; }
 
     #stage { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 18px 20px 30px; cursor: pointer; position: relative; overflow-y: auto; }
     .card { animation: fadeUp 0.26s ease-out; display: flex; flex-direction: column; gap: 14px; }
@@ -132,12 +132,14 @@
 
     footer { padding: 0 18px 16px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: rgba(255,255,255,0.35); pointer-events: none; }
 
-    #modal {
-      position: fixed; inset: 0; z-index: 100; background: rgba(4, 4, 9, 0.84);
+    #modal, #admin-modal {
+      position: fixed; inset: 0; z-index: 100; background: rgba(4, 4, 9, 0.86);
       backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      display: none; align-items: center; justify-content: center; padding: 18px;
+      display: none; align-items: center; justify-content: center; padding: 16px;
     }
-    #modal.open { display: flex; }
+    #admin-modal { z-index: 120; background: rgba(4, 4, 9, 0.92); }
+    #modal.open, #admin-modal.open { display: flex; }
+
     .modal-box {
       width: 100%; max-width: 410px; max-height: 90dvh; overflow-y: auto;
       background: linear-gradient(180deg, #171724 0%, #0d0d15 100%);
@@ -193,6 +195,26 @@
     .menu-footer { display: flex; gap: 8px; padding-top: 4px; border-top: 1px solid rgba(255,255,255,0.08); }
     .menu-sub-btn { flex: 1; padding: 11px 10px; border-radius: 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.82); font-size: 12.5px; font-weight: 700; cursor: pointer; text-align: center; }
     .menu-sub-btn.danger { color: #ff7b93; border-color: rgba(255, 59, 92, 0.25); background: rgba(255, 30, 86, 0.08); }
+
+    .adm-kpi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .kpi-box { background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.09); border-radius: 13px; padding: 10px 8px; text-align: center; }
+    .kpi-val { font-size: 20px; font-weight: 900; color: #fff; }
+    .kpi-lbl { font-size: 10px; color: rgba(255,255,255,0.55); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.6px; }
+    #admin-list { display: flex; flex-direction: column; gap: 10px; max-height: 52dvh; overflow-y: auto; padding-right: 2px; }
+    .usr-card { background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.1); border-radius: 15px; padding: 12px 13px; display: flex; flex-direction: column; gap: 7px; }
+    .usr-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .usr-name { font-size: 14px; font-weight: 800; color: #fff; }
+    .usr-sub { font-size: 11.5px; color: rgba(255,255,255,0.5); }
+    .usr-del { background: rgba(255,30,86,0.14); border: 1px solid rgba(255,30,86,0.3); color: #ff7b93; border-radius: 8px; padding: 4px 8px; font-size: 11px; cursor: pointer; }
+    .usr-loc { font-size: 12px; color: rgba(255,255,255,0.74); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .usr-bar { width: 100%; height: 5px; border-radius: 99px; background: rgba(255,255,255,0.1); overflow: hidden; }
+    .usr-bar-fill { height: 100%; background: linear-gradient(90deg, #ff1e56, #4ade80); border-radius: 99px; }
+    .usr-chaps { display: flex; gap: 6px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    .ch-dots { display: flex; gap: 4px; }
+    .ch-dot { width: 20px; height: 20px; border-radius: 6px; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.4); }
+    .ch-dot.done { background: #22c55e; color: #052e16; }
+    .ch-dot.now  { background: #facc15; color: #422006; }
+    .usr-time { font-size: 11px; color: rgba(255,255,255,0.52); }
   </style>
 </head>
 <body class="theme-rain">
@@ -208,7 +230,10 @@
           <div class="part-badge" id="part-badge">ЧУЖАЯ КРОВЬ</div>
           <div class="loc-badge" id="loc-badge">Интерактивный сериал</div>
         </div>
-        <button class="menu-btn" id="open-menu">☰ Главы</button>
+        <div class="hdr-btns">
+          <button class="menu-btn admin-btn" id="open-admin">👑</button>
+          <button class="menu-btn" id="open-menu">☰ Главы</button>
+        </div>
       </div>
     </header>
     <main id="stage"><div id="content"></div></main>
@@ -229,6 +254,25 @@
       <div class="menu-footer">
         <button class="menu-sub-btn" id="btn-to-start">↺ На титульный</button>
         <button class="menu-sub-btn danger" id="btn-reset-all">🗑 Сбросить статусы</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="admin-modal">
+    <div class="modal-box" style="max-width:440px;">
+      <div class="modal-header">
+        <div class="modal-title-wrap"><div class="modal-kicker">ROOT PANEL</div><div class="modal-title">👑 Прогресс людей</div></div>
+        <button class="close-x" id="close-admin">✕</button>
+      </div>
+      <div class="adm-kpi">
+        <div class="kpi-box"><div class="kpi-val" id="kpi-total">0</div><div class="kpi-lbl">Всего</div></div>
+        <div class="kpi-box"><div class="kpi-val" id="kpi-online" style="color:#facc15;">0</div><div class="kpi-lbl">Онлайн</div></div>
+        <div class="kpi-box"><div class="kpi-val" id="kpi-done" style="color:#4ade80;">0</div><div class="kpi-lbl">Прошли всё</div></div>
+      </div>
+      <div id="admin-list"><div class="usr-sub" style="text-align:center;padding:18px;">Загрузка…</div></div>
+      <div class="menu-footer">
+        <button class="menu-sub-btn" id="btn-adm-refresh">🔄 Обновить</button>
+        <button class="menu-sub-btn" id="btn-adm-close">← К истории</button>
       </div>
     </div>
   </div>
@@ -364,10 +408,10 @@
       { chap: 5, part: "Глава 5", loc: "Спальня Марка — утро", theme: "passion", fx: "flash", sfx: "👀 ПАЛЕВО ВЕКА", narration: "Посреди развороченной кровати, в обнимку под одним одеялом, голые по пояс и в засосах, лежат МАРК и КОЛЯ. Алина давится воздухом. У Эдика бровь улетает на лоб. У Сони от бешенства сжимаются кулаки." },
       { chap: 5, part: "Глава 5", loc: "Спальня Марка — утро", theme: "passion", narration: "Коля лениво приоткрывает один глаз, смотрит на ошарашенную троицу в дверях — и абсолютно невозмутимо бросает:", speaker: "Коля", color: "c-kolya", text: "Дверь закройте, дует." },
       { chap: 5, part: "Глава 5", loc: "Финал 5-й главы — общий чат", theme: "vampire", fx: "shake", sfx: "📱 СЛИВ ОТ АНОНИМА", narration: "И в ту же секунду у всех пятерых пиликают телефоны. В общий чат с левого аккаунта прилетает тёмное видео из подвала: в кадре клыки Коли — за секунду до того, как Марк впечатывает его в стену и целует.", speaker: "Аноним в общем чате", color: "c-other", text: "Сладкая парочка. Теперь вся тусовка знает, кто с кем. Вечером жду всех на крыше, или это видео улетит дальше." },
-      { type: "chapter_end", chap: 5, part: "ГЛАВА 5", badge: "✓ ГЛАВА 5 ПРОЙДЕНА", title: "КОНЕЦ 5-Й ГЛАВЫ", sub: "Голосовое Эдика навечно в чате. Марка и Колю спалили в одной кровати, а аноним слил видос из подвала. Впереди главный разнос между Марком и Соней.", nextLabel: "Далее • Глава 6", nextTitle: "«ЛЮБИМЫЙ ПУПСИК» И ПОТОП НА КРЫШЕ", nextBtn: "К Главе 6 →", theme: "rage" },
+      { type: "chapter_end", chap: 5, part: "ГЛАВА 5", badge: "✓ ГЛАВА 5 ПРОЙДЕНА", title: "КОНЕЦ 5-Й ГЛАВЫ", sub: "Голосовое Эдика навечно в чате. Марка и Колю спалили в одной кровати, а аноним слил видос из подвала. Впереди главный разнос между Марком и Соней.", nextLabel: "Далее • Глава 6", nextTitle: "КРЫША И ЗАПЕРТАЯ ДВЕРЬ", nextBtn: "К Главе 6 →", theme: "rage" },
 
       // ================= ГЛАВА 6 =================
-      { type: "chapter", chap: 6, part: "ГЛАВА 6", title: "«ЛЮБИМЫЙ ПУПСИК» И ПОТОП НА КРЫШЕ", sub: "Война Марка и Сони, выход Борисисенко с Чичей, баночка в кармане и позор под занавес.", theme: "rage" },
+      { type: "chapter", chap: 6, part: "ГЛАВА 6", title: "КРЫША И ЗАПЕРТАЯ ДВЕРЬ", sub: "Скандал Марка и Сони, встреча с анонимом и ловушка, из которой не сбежать.", theme: "rage" },
       { chap: 6, part: "Глава 6", loc: "Спальня Марка — 5 секунд спустя", theme: "rage", fx: "shake", sfx: "🤬 СРЫВ МАРКА И СОНИ", narration: "Тишина взрывается. Соня не молчит — её рвёт на куски. Она влетает прямо в спальню, срывает одеяло с Марка и Коли и орёт так, что дребезжат стёкла:", speaker: "Соня", color: "c-sonya", text: "Ты, сука, меня шлюхой называл?! Ты меня из-за балкона с грязью смешал, а сам с ним тут засосы ставишь?!" },
       { chap: 6, part: "Глава 6", loc: "Спальня Марка — утро", theme: "rage", narration: "Марк подскакивает в одних трусах, багровый от ярости:", speaker: "Марк", color: "c-mark", text: "Да закрой ты рот, Сонь! Мы с тобой расстались, помнишь?! Сама мне мозги ебала со своей беременностью, а теперь припёрлась права качать?!" },
       { chap: 6, part: "Глава 6", loc: "Спальня Марка — утро", theme: "rain", narration: "Коля спокойно натягивает футболку, поглядывая в телефон:", speaker: "Коля", color: "c-kolya", text: "Если вы закончили орать, нам вообще-то видос в общий чат слили." },
@@ -393,8 +437,7 @@
       { chap: 6, part: "Глава 6", loc: "Заброшенная крыша — крик души", theme: "party", fx: "shake", narration: "Коля в шоке шарахается назад, Борисисенко кричит Чиче доставать салфетки. Соня, красная как свёкла, сквозь слёзы стыда и спазмы орёт во всё горло:", speaker: "Соня", color: "c-sonya", text: "ДА КАКАЯ НАХУЙ МИСТИЧЕСКАЯ КРОВЬ, ДЕБИЛЫ?! ЗАДЕРЖКА ПРОШЛА! У МЕНЯ ПРОСТО МЕСЯЧНЫЕ ПОЛИЛИСЬ, ПРЯМ ЩАС, БЛЯТЬ!!" },
       { chap: 6, part: "Глава 6", loc: "Заброшенная крыша — финал", theme: "rain", narration: "Марк смотрит на Соню в кровище, на баночку «ЛЮБИМЫЙ ПУПСИК» в её сжатом кулаке — и просто садится на корточки, закрывая лицо руками:", speaker: "Марк", color: "c-mark", text: "Господи… за что мне всё это…" },
       { chap: 6, part: "Глава 6", loc: "Заброшенная крыша — клиффхэнгер", theme: "subway", fx: "flash", sfx: "🔑 СКРИП ЗАМКА", narration: "И ровно в эту секунду в запертой железной двери сзади медленно проворачивается ключ, и дверь со скрипом приоткрывается…" },
-
-     { type: "end", chap: 6, part: "ГЛАВА 6", badge: "✓ ГЛАВА 6 ПРОЙДЕНА", title: "КОНЕЦ 6-Й ГЛАВЫ", sub: "Бежать больше некуда. Замок уже щёлкнул, дверь медленно открывается… Кто там стоит? Продолжение следует.", theme: "rage" }
+      { type: "end", chap: 6, part: "ГЛАВА 6", badge: "✓ ГЛАВА 6 ПРОЙДЕНА", title: "КОНЕЦ 6-Й ГЛАВЫ", sub: "Бежать больше некуда. Замок уже щёлкнул, дверь медленно открывается… Кто там стоит? Продолжение следует.", theme: "rage" }
     ];
 
     const CHAPTERS = [];
@@ -506,6 +549,8 @@
       if (nBtn) nBtn.onclick = (e) => { e.stopPropagation(); next(); };
       if (rBtn) rBtn.onclick = (e) => { e.stopPropagation(); goTo(0); };
       if (cBtn) cBtn.onclick = (e) => { e.stopPropagation(); openMenu(); };
+
+      trackProgress(slide);
     }
 
     function openMenu() { renderChapterMenu(); modalEl.classList.add("open"); }
@@ -514,11 +559,11 @@
     function goTo(idx) { current = Math.max(0, Math.min(STORY.length - 1, idx)); render(); }
 
     document.getElementById("stage").addEventListener("click", (e) => {
-      if (modalEl.classList.contains("open")) return;
+      if (modalEl.classList.contains("open") || adminModal.classList.contains("open")) return;
       if (e.clientX < window.innerWidth * 0.25) prev(); else next();
     });
     document.addEventListener("keydown", (e) => {
-      if (modalEl.classList.contains("open")) return;
+      if (modalEl.classList.contains("open") || adminModal.classList.contains("open")) return;
       if (e.code === "Space" || e.code === "ArrowRight" || e.code === "Enter") { e.preventDefault(); next(); }
       else if (e.code === "ArrowLeft") { e.preventDefault(); prev(); }
     });
@@ -530,6 +575,142 @@
       e.stopPropagation(); completedChaps.clear(); startedChaps.clear(); maxByChap = {}; current = 0;
       saveProgress(); render(); renderChapterMenu();
     });
+
+    // ================= FIREBASE ТРЕКИНГ И РУТ-АДМИНКА =================
+    const FB_URL = "https://story12397526-default-rtdb.firebaseio.com";
+    const ADMIN_ID = "1067693099";
+    const urlParams = new URLSearchParams(location.search);
+    const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
+    const IS_ADMIN = (tgUser && String(tgUser.id) === ADMIN_ID) || urlParams.get("admin") === ADMIN_ID;
+
+    const adminModal = document.getElementById("admin-modal");
+    const openAdminBtn = document.getElementById("open-admin");
+    const adminListEl = document.getElementById("admin-list");
+    let maxSlideOverall = Math.max(current, parseInt(localStorage.getItem("alien_blood_max_slide") || "0", 10) || 0);
+    let trackTimer = null;
+
+    if (IS_ADMIN) openAdminBtn.style.display = "inline-flex";
+
+    function pushTrackNow(slide) {
+      if (!tgUser) return;
+      maxSlideOverall = Math.max(maxSlideOverall, current);
+      try { localStorage.setItem("alien_blood_max_slide", String(maxSlideOverall)); } catch(e) {}
+
+      const name = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ") || "Без имени";
+      const pct = Math.min(100, Math.round(((maxSlideOverall + 1) / STORY.length) * 100));
+      const payload = {
+        id: String(tgUser.id),
+        name,
+        username: tgUser.username ? `@${tgUser.username}` : "скрыт",
+        slide: current,
+        maxSlide: maxSlideOverall,
+        totalSlides: STORY.length,
+        chap: slide.chap || 0,
+        loc: slide.loc || slide.title || "Титульный экран",
+        completed: [...completedChaps].sort((a, b) => a - b),
+        pct,
+        finishedAll: completedChaps.has(CHAPTERS.length) || slide.type === "end",
+        lastSeen: Date.now()
+      };
+
+      fetch(`${FB_URL}/users/${tgUser.id}.json`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        keepalive: true,
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    }
+
+    function trackProgress(slide) {
+      if (!tgUser) return;
+      clearTimeout(trackTimer);
+      const instant = slide.type === "chapter" || slide.type === "chapter_end" || slide.type === "end" || current === 0;
+      if (instant) pushTrackNow(slide);
+      else trackTimer = setTimeout(() => pushTrackNow(slide), 1200);
+    }
+
+    function escHtml(s) {
+      return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    }
+
+    function fmtAgo(ts) {
+      if (!ts) return "неизвестно";
+      const d = new Date(ts);
+      const hhmm = d.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+      const sec = Math.floor((Date.now() - ts) / 1000);
+      if (sec < 60) return `только что • ${hhmm}`;
+      if (sec < 3600) return `${Math.floor(sec / 60)} мин назад • ${hhmm}`;
+      if (sec < 86400) return `${Math.floor(sec / 3600)} ч назад • ${hhmm}`;
+      return d.toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+    }
+
+    async function loadAdminStats() {
+      adminListEl.innerHTML = `<div class="usr-sub" style="text-align:center;padding:18px;">Загружаю из Firebase…</div>`;
+      try {
+        const res = await fetch(`${FB_URL}/users.json`);
+        const data = (await res.json()) || {};
+        const users = Object.values(data).filter(Boolean).sort((a, b) => (b.lastSeen || 0) - (a.lastSeen || 0));
+
+        const now = Date.now();
+        document.getElementById("kpi-total").textContent = users.length;
+        document.getElementById("kpi-online").textContent = users.filter(u => u.lastSeen && (now - u.lastSeen) < 300000).length;
+        document.getElementById("kpi-done").textContent = users.filter(u => u.finishedAll).length;
+
+        if (!users.length) {
+          adminListEl.innerHTML = `<div class="usr-sub" style="text-align:center;padding:18px;">Пока никто не заходил.</div>`;
+          return;
+        }
+
+        adminListEl.innerHTML = "";
+        users.forEach(u => {
+          const doneSet = new Set(u.completed || []);
+          const pct = u.pct || 0;
+          const slideText = u.maxSlide > 0 ? `Слайд ${(u.slide || 0) + 1}/${u.totalSlides || STORY.length} • ${u.loc || ""}` : "Нажал /start, ещё не листал";
+          let dotsHtml = "";
+          for (let i = 1; i <= CHAPTERS.length; i++) {
+            const cls = doneSet.has(i) ? "done" : (u.chap === i ? "now" : "");
+            dotsHtml += `<span class="ch-dot ${cls}">${i}</span>`;
+          }
+          const card = document.createElement("div");
+          card.className = "usr-card";
+          card.innerHTML = `
+            <div class="usr-top">
+              <div>
+                <div class="usr-name">${escHtml(u.name)} <span style="color:#4ade80;font-size:12px;">(${pct}%)</span></div>
+                <div class="usr-sub">${escHtml(u.username)} • ID ${escHtml(u.id)}</div>
+              </div>
+              <button class="usr-del" data-del="${escHtml(u.id)}">🗑</button>
+            </div>
+            <div class="usr-bar"><div class="usr-bar-fill" style="width:${pct}%"></div></div>
+            <div class="usr-loc">${escHtml(slideText)}</div>
+            <div class="usr-chaps">
+              <div class="ch-dots">${dotsHtml}</div>
+              <div class="usr-time">${fmtAgo(u.lastSeen)}</div>
+            </div>`;
+          adminListEl.appendChild(card);
+        });
+
+        adminListEl.querySelectorAll("[data-del]").forEach(btn => {
+          btn.onclick = async (e) => {
+            e.stopPropagation();
+            const uid = btn.getAttribute("data-del");
+            await fetch(`${FB_URL}/users/${uid}.json`, { method: "DELETE" }).catch(() => {});
+            loadAdminStats();
+          };
+        });
+      } catch (e) {
+        adminListEl.innerHTML = `<div class="usr-sub" style="text-align:center;color:#ff6b81;padding:18px;">Ошибка загрузки Firebase (проверь Rules).</div>`;
+      }
+    }
+
+    function openAdmin() { adminModal.classList.add("open"); loadAdminStats(); }
+    openAdminBtn.addEventListener("click", (e) => { e.stopPropagation(); openAdmin(); });
+    document.getElementById("close-admin").addEventListener("click", (e) => { e.stopPropagation(); adminModal.classList.remove("open"); });
+    document.getElementById("btn-adm-close").addEventListener("click", (e) => { e.stopPropagation(); adminModal.classList.remove("open"); });
+    document.getElementById("btn-adm-refresh").addEventListener("click", (e) => { e.stopPropagation(); loadAdminStats(); });
+    adminModal.addEventListener("click", (e) => { if (e.target === adminModal) adminModal.classList.remove("open"); });
+
+    if (IS_ADMIN && urlParams.has("admin")) setTimeout(openAdmin, 150);
 
     render();
   </script>
